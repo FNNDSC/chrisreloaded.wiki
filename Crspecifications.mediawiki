@@ -1,0 +1,188 @@
+= CHRIS 1.0 =
+<b> The good </b>
+* log file visible in web browser
+* binary/image data is available directly on the filesystem
+* any pipeline process can be recreated and rerun from the command line
+
+<b> The bad </b>
+* auto refresh in result page!
+* not enought checks before starting a pipeline? -> pipeline fails
+(or good and effective wa to debug based on the log files where there is all the information?)
+* reports failures while job still running
+* space organization
+* complicated (non intuitive?) workflow?
+    select pipeline -> pop up to select
+    select image
+    add t1, dti
+    next …
+
+= CHRIS 2.0 - Reloaded =
+
+== Assumptions ==
+* Users are Researchers and MDs with <b>ZERO</b> background in Computer Sciences...
+* Server running Ubuntu 12.04 LTS
+* Users have HTML5 enabled web browsers
+
+== Requirements ==
+=== General ===
+* data security/privacy
+* enable collaborative work
+
+=== User Front end ===
+* Login options (<b>USERNAME/PASSWORD</b> linked to the LDAP)
+** First log in should pop up a user setup form if is empty:
+   FIRSTNAME
+   LASTNAME
+   COUNTRY
+   EMAIL
+   VISIBILITY
+* New account creation button - for who?
+
+* News feed on login page: ”social thing”
+  --- Rudolph P. started a connectome analysis at 10:34pm
+  --- Rudolph P. logged out at 10:40pm
+  --- Daniel H. logged in at 11:34pm
+  --- Nicolas R. finished a recon-all at 11:35pm : FAILURE
+  --- Daniel H. is working on projectX at 11:36pm
+  --- Rudolph P. finished a connectome analysis at 02:08am : SUCCESS
+* Statistics
+  # OF PIPELINE RUN
+  AVERAGE TIME
+  SUCCESS RATE
+  # OF USER
+  # OF DAILY CONNECTIONS
+  Cluster usage/load
+  Favorite node
+
+* Advertisements
+** Click on advertisements to redirect
+  -> FNNDSC github
+  -> slicedrop
+  -> cardioviewer
+  ...
+
+=== User successful login ===
+
+* Friendly results page
+** quick subject/project/pipeline search
+** double click give us everything about this study
+** monitor pipeline in real time
+** kill pipeline button
+** Requiered fields
+  SUBJECT ID
+  PIPELINE
+  PROJECT
+  DATE
+  STATUS:IN PROGRESS | SUCCESS | FAILED
+
+* Settings button
+** Modify the user settings
+  FIRST NAME
+  SECOND NAME
+  == CANNOT MODIFY *USERNAME* LDAP CONNECTED ==
+  EMAIL
+  VISIBILITY: in the news feed
+  COUNTRY
+** Modify the preferences
+*** space organization?
+*** theme/colors
+
+* Button to start new pipelines
+** Can setup a pipeline as we want:
+*** user -> available pipelines for this user
+****Integrated local and PACS query. If target not found locally, ask user to perhaps initiate a PACS pull.
+*** pipeline -> available users for this pipeline
+** patient -> pipeline
+** pipeline -> patient
+** Advanced mode for more tuning
+** select data -> which pipelines available for this data?
+** select pipelines -> which data available for this pipelines?
+
+* Button to go to user's projects
+** Interface to user projects’ directory/tree
+
+* Button to go to user's scans
+
+* “2nd” order pipelining.
+
+* Intuitive/easy to do everything
+** shouldn't need any manual/tutorial, at least for the basic things
+
+* Query
+** Database
+** PACS
+
+* Manage projects
+** Delete
+** Rename
+** Copy?
+
+== Developpers ==
+
+Same interface as the users. Requierements are at the software engineering level.
+for how long we plan to use it?
+
+move to new cluster then?
+
+* easily add pipelines
+
+* easy to debug
+  ** accurate and useful log
+  ** checkpoints in pipelines (debug?)
+
+* testing workflow
+** nightly test pipelines
+** test code itself
+
+* use database
+** backup the database
+** will database tables change? if so need flexibility
+** database only one host or distributed? (how big will it be?)
+
+* handle lot of users
+
+* open source/access to source code/testings
+** github
+** cdash?
+
+* email user/admin when  pipeline done/broken
+
+== To be addressed ==
+googlemap with scanners?
+projects required for all images?
+create a public project with collaborator?
+
+monitor cluster activty to know where to submit jobs?
+
+who can access?
+(only chb?, more?)
+from where?
+(approved devices/user/structure??)
+guest account with fake data to showcase?
+
+pacs communication?
+
+terminal with web browser?
+
+organize pipelines by what?
+
+* If a pipeline returns FAILURE, emails admins
+snapshots if no webgl for xtk
+
+choose node on cluster??
+
+send job to cluster
+run locally as well?
+
+download files? (no? resctricted? (only on chb machines?))
+
+secure access
+
+Do we want a structure people can ‘install’ and we will keep developing/maintain?
+
+nightly db backup
+
+
+* If a pipeline returns FAILURE, emails admins
+* all pipelines should generate a basic ready to use webpage
+* "share me" button in the results page
