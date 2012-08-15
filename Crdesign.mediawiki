@@ -1,0 +1,551 @@
+= Models =
+
+== Log ==
+07-24-2012: gender instead of sex - patient
+
+== Overview ==
+We follow Enhanced Entity-Relationship Model (http://en.wikipedia.org/wiki/Enhanced_Entity-Relationship_Model) to represent the different objects needed in CHRIS Reloaded and theirs relationship.
+
+== Tools ==
+=== Models generation ===
+Our model file is located at:
+ $ git clone git@github.com:FNNDSC/chrisreloaded.git
+
+The file is located at:
+ $ chrisreloaded/doc/EERModel.mwb
+
+We use the mysql-workbench to edit it.
+
+== Models definition ==
+
+=== Overview ===
+screenshot of the EERModels in mysql-workbench
+
+===User===
+The "user" model represents the users of CHRIS 2.0;
+* Researchers
+* Physicians
+* Developers
+
+A bit concern by the speed:
+**go through all images/results/projects in DB to find why one matches the user.
+**should we maintain list for a faster but memory consuming access?
+
+<i>It is different from the [[CRDesign#Patient|patient model]].</i>
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">user id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">ID of the user, to ensure that a user is unique (or can be based on something else like email address...)</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">firstname</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">user first name</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">lastname</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">user last name</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">username</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;"><b>UNIQUE - fnndsc username</b></td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">email</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">email address</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">scans</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">list scans which are visible: 1;7;88;77;55;567</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">results</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">list results which are visible: 1;7;88;77;55;567</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">projects</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">list projects which are visible: 1;7;88;77;55;567</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">visibility</td>
+<td style="border:1px solid #003366;">bool</td>
+<td style="border:1px solid #003366;">activity of the user visible in the news feed</td>
+</tr>
+
+</table>
+
+<font color=red><b>Many 1 to 1 is better practice than scans/projects/results </b></font>
+
+===Scanner===
+The "scanner" model represents the scanner that the users use to generate [[CRDesign#Scan|scans]].
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">scanner id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">id of the scanner, to ensure this is unique</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">name</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;"><b>UNIQUE - name of the scanner</b></td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">location</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">location of the scanner (to use with google map?)</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">constructor</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">company which built the scanner</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">power</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">power of the scanner</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">owner</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">owner of the scanner -fnndsc? childrens? mgh..?</td>
+</tr>
+</table>
+
+===Patient===
+The "patient" model represents the patient that has been scanned.
+
+<b>Should this information be encrypted????</b>
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">patient id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;"><b>ensure uniqueness and could solve confidentiality issues? FALSE not unique??</b></td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">firstname</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">first name of the patient</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">lastname</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">last name of the patient</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">dateofbirth</td>
+<td style="border:1px solid #003366;">date</td>
+<td style="border:1px solid #003366;">date of birth of the patient</td>
+</tr>
+</table>
+
+===Scan===
+The "scan" model represents the full information about a scan session that has been performed (who? when? where? how? by who?).
+
+Need a admin scan page.
+
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">location</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">where is the dicom data actually been stored on a computer</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">scanner id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">id of the scanner used to generate the dicom images</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">patient id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">id of the patient used to generate the dicom images</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">modality</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">which type of data is it? DTI? T1?</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">date</td>
+<td style="border:1px solid #003366;">date</td>
+<td style="border:1px solid #003366;">when was the patient scanned</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">physicist id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">id of the person who did the scanner?? <b>need a physicist model?</b></td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">owner id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">owner can add this scan to other users</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">mri info id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">info about the mri: spacing, fov, orientation, etc..</td>
+</tr>
+</table>
+
+===Pipeline===
+The "pipeline" model represents the full information about a pipeline.
+ 
+<table style="border-collapse:collapse" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">pipeline id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">ensure uniqueness of a pipeline</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">name</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;"><b>UNIQUE - name of the pipeline (recon-all?cmp?slicer-cl-XXX?)</b></td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">location</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">location of the folder containing executables/configuration files needed to run a pipeline</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">description</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">describe the pipeline</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">modality</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">target modality for a given pipeline</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">input parameters</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">list all parameters for a pipeline + param1 1 param2 1 param3 0 (1: required, 0:optional? worht a parameter model?")</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">duration</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">average duration of the pipeline</td>
+</tr>
+</table>
+
+===Result===
+The "result" model represents the full information about a pipeline that has been performed.
+
+Need a admin result page.
+
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">project</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">to which experiment does this result belong to</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">scans</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">list scans used as input</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">pipeline id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">id of the pipeline which was run</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">output</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">where are all the generated files located</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">parameters</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">which parameters where used</td>
+</tr>
+
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">comments</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">anything :)</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">duration</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">for how long has the pipeline been running</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">date of start</td>
+<td style="border:1px solid #003366;">date</td>
+<td style="border:1px solid #003366;">we did we start the related pipeline</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">date of end</td>
+<td style="border:1px solid #003366;">date</td>
+<td style="border:1px solid #003366;">we did we finish the related pipeline</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">success</td>
+<td style="border:1px solid #003366;">bool</td>
+<td style="border:1px solid #003366;">did the pipeline finish succesfully</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">webpage</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">see results on the web at this page</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">owner id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">owner can add this result to other users</td>
+</tr>
+</table>
+</table>
+
+===Project===
+The "project" model represents the full information about a project.
+
+Need a admin project page.
+
+If a user belongs to a project, he would see all the associated results. (permissions project> permissions results)
+
+Should we have a images project list?
+
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">project id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">give the project an id to ensure its uniqueness</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">name</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">the name of the project</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">description</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">description of the project</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">owner id</td>
+<td style="border:1px solid #003366;">int</td>
+<td style="border:1px solid #003366;">owner can add this project to other users</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">date</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;">when was the project created</td>
+</tr>
+
+</table>
+
+===Cluster===
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">name</td>
+<td style="border:1px solid #003366;">char</td>
+<td style="border:1px solid #003366;"><b>UNIQUE</b></td>
+</tr>
+
+</table>
+
+===Node===
+<table style="border-collapse:collapse;" width="25%">
+
+<tr style="text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">Field</td>
+<td style="border:1px solid #003366;">Type</td>
+<td style="border:1px solid #003366;">Comments</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">name</td>
+<td style="border:1px solid #003366;">char</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">ip</td>
+<td style="border:1px solid #003366;">char</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">load</td>
+<td style="border:1px solid #003366;">char</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">cpu</td>
+<td style="border:1px solid #003366;">char</td>
+</tr>
+
+<tr style="color:#000;background-color:#ffffff;border:1px solid #003366;">
+<td style="border:1px solid #003366;">cluster name</td>
+<td style="border:1px solid #003366;">char</td>
+</tr>
+
+</table>
+
+= Workflows =
+Based on the models, we define the differents workflows.
+
+We used *** to generate the UML Diagrams.
+
+== User -> Cluster ==
+
+=== Login ===
+
+=== Create user ===
+
+=== Change settings ===
+
+=== Start pipeline ===
+
+=== Stop pipeline ===
+
+=== Logout ===
+
+== Cluster -> Storage ==
+
+=== Mosix job queue===
+
+=== Mosix job finished ===
+
+== Developer ==
+
+debugging, testing?
+
+= Files organization =
+We describe here how the files will be organized. We want to make it intuitive and fexible.
+
+Well organized.
+
+== Incoming files ==
+user: dicom
+
+files ordered:
+*<mrn>/
+**<????>/
+
+index themin DB when received
+don't need any link to anything-> use DB!
+
+== Post-proc ==
+* user: <b> dicom </b>
+
+ that or complicated directory name (but only one layer) as now and we use db to figure out good name?
+<b>
+*~/
+**<postproc>/
+***<username>/
+****<projectname>/
+*****<mrn>/
+******<???>/
+*******<sym link to images>
+*******<pipeline>/
+********<log files>
+********<xtk index.html>
+
+</b>
