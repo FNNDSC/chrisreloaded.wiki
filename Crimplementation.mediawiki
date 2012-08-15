@@ -1,0 +1,231 @@
+= Revision control =
+We use git as version manager for Chris 2.0 -Reloaded:
+ $ git clone git@github.com:FNNDSC/chrisreloaded.git
+
+= Technical choices =
+== Python or PHP? Choose your weapons ==
+=== Fight! ===
+We compare 
+<table style="width:100%;border-collapse:collapse;">
+
+<tr style="font-size:1.4em;text-align:left;padding-top:5px;padding-bottom:4px;background-color:#3c78b5;color:#fff;border:1px solid #003366;">
+<td style="border:1px solid #003366;"><b>Python - Django</b></td>
+<td style="border:1px solid #003366;"><b>PHP - Yii/Propel</b></td>
+</tr>
+
+<tr style="color:#000;background-color:#feffe6;border:1px solid #003366;">
+<td style="border:1px solid #003366;">
+<font color=green>
+* Integrated persistence API (Object relationnal mapper)
+* Integrated testing suite
+* Well defined module structure
+* Well documented
+* Clean</font>
+<font color=#C7202B>
+* Maintenance?
+* Python not supported by all hosts
+* adapted for mobiles?</font>
+</td>
+<td style="border:1px solid #003366;">
+<font color=green>
+* PHP designed towards web
+* Easy deployement
+* Well maintained - cutting edge - active development
+* Integrated unit testing (http://www.yiiframework.com/doc/guide/1.1/en/test.unit)
+* Lightweight
+* Low cpu/memory usage</font>
+<font color=#C7202B>
+* adapted for mobiles?
+* Easy to write dirty code</font>
+</td>
+</tr>
+
+</table>
+
+=== Winner: PHP - No Framework ===
+
+====Why?====
+PHP5 very powerful and more adapted.
+
+Framework introduces overhead.
+
+Rewritte everything from scratch sop we know about the internals.
+
+Not much to rewritte from scratch: login, persistence api, MVC system.
+
+== Database ==
+We chose MySQL database.
+=== Why? ===
+* Experience
+* Rock solid
+* Supported by 99.99% of frameworks
+
+=== Why not Mongo? ===
+Not required: fairly small db, not distributed
+
+= Project structure =
+
+= Mobile =
+== Android SDK ==
+We use the android SDK to see what CHRIS would look like within an Android device:
+=== Installation and setup ===
+  http://news.softpedia.com/news/How-to-Run-Android-Applications-on-Ubuntu-115152.shtml
+  http://crashcourse.ca/content/android-emulator-ubuntu-1004-60-seconds
+  http://developer.android.com/sdk/index.html
+Note: adding the tools path to your bashrc is pretty convenient.
+=== Usage ===
+list devices:
+  <b>$ android</b>
+start device:
+  <b>$ emulator @avd2.2</b>
+
+= Web front end =
+Remove navigation and status bars (so it looks like an app and more space on the screen)
+
+  http://stackoverflow.com/questions/6011223/how-to-completely-hide-the-navigation-bar-in-iphone-html-5
+
+http://webdesigntutsplus.s3.amazonaws.com/tuts/233_twitter_bootstrap_101/Files%20for%20Download/my-bootstrap-02-COMPLETE/portfolio.html
+
+http://twitter.github.com/bootstrap/components.html
+
+https://twitter.com/about/resources/widgets/widget_profile
+
+http://twitter.github.com/bootstrap/scaffolding.html
+
+= Testing =
+For python?
+Maybe php frameworks already supports it
+
+phpunit?
+
+http://devzone.zend.com/1115/an-introduction-to-the-art-of-unit-testing-in-php/
+== Tool ==
+=== Test GUI ===
+Selenium
+=== Report ===
+CDash?
+why?
+slelnium
+== How it works ==
+
+= DICOM Listener =
+* xinetd listening to port
+* listener.php on incoming data
+* incoming data has the followinf structure
+[[File:Chris_Listener.png]] 
+* check SOPInstanceUID (0008,0018)- if there return
+** check SeriesUID (0020,000e)- if there add image to DB (in relation with patient) and return
+*** check StudyUID (0020,000d)- if there add image to DB (in relation with patient) and return
+  '''chris@chris:/chb/users/chris/incoming/RX_20120801_100457982 $>'''dcmdump +C +P 008,0018 MR.1.3.12.2.1107.5.2.32.35288.2009060413063385243960871
+ (0008,0018) UI [1.3.12.2.1107.5.2.32.35288.2009060413063385243960871] #  52, 1 SOPInstanceUID
+
+= Development policies =
+== Write tests ==
+How to make sure we have bullet proof code? '''Write MEANINGFULL tests'''!
+
+== GIT commit message ==
+Should be one short phrase, present tense
+
+== Coding style ==
+=== Variable naming ===
+=== Comments ===
+
+=== Spaces, indent, return ===
+=== License header ===
+=== misc ===
+all scripts should be importable and self executable +and have a --help and a readme for big files and header with license/credits
+all scripts should provide a test method? or test subdir?
+
+== Good practices ==
+=== Python ===
+=== PHP ===
+==== Internationalization ====
+
+Database
+Do we need a database?
+-> which machine? (location)
+-> mysql, sqlite, oracle, PostgreSQL, NoSQL, etc...??
+->why? PostGreSQL: too complicated, NoSQL: No, oracle: no, sqlLite: we need a real database
+concern about mysql: future -> oracle bought them? gonna be out there for long?
+
+Database	Pros	Cons	Comments
+MySQL			
+PostGreSQL			
+Oracle			
+SQLite	database is one file on the computer! (sharing/backup very easy)		
+NoSQL			
+
+
+
+
+Web interface
+->php, javascript, python  qtweb (c++)?
+-if javascript jquery? closure? dojo?
+which platforms are supported?
+->why? jquery is nice and especially for UI
+gui
+-> few buttons?
+-> color?
+-> images?
+-> images/pipelines?
+
+UI	Pros	Cons	Comments
+php/javascript	performance -> control everything	testing
+many way to do 1 thing	
+			
+			
+python	Code testing
+fast coding
+1 way to do 1 thing
+object oriented coding (model, view, logic separated)
+project/apps distinction	hard to customize too much?
+not enough control?	
+qtweb			
+
+
+
+Python Framework	Django	Py2Web	Both
+bodatabase - which, migration, etc.			
+security			
+javascript integration			
+testing/nightly test? how?			
+mobile app			
+support/community			
+license	bsd		
+established? relies on 1 person? company?			
+server	Django development server for development then apache for production		
+python	>= 2.5 python 3?		version?
+restart when table added/			
+project/apps distinction			
+examples	a lot	almost nothing	
+
+
+
+File storage
+-> file hierarchy? (scientist/patient/pipeline/.....), in DB
+-> need intermediate bash scripts and stuffs like now?
+
+project organization?
+
+Pipelines
+-> python? bash?
+-> why?
+
+add a new pipeline
+-> requirement?
+-> check pipeline tool
+-> template pipeline?
+
+Language	Pros	Cons	Comments
+Python			
+Bash			
+
+
+
+Testing
+-> nightly tests? (-> small data)
+-> how do you know if it passes?(crash, compare snapshots, etc)
+-> template data for all pipelines?
+-> public available
+-> cdash, …?
+->why?
