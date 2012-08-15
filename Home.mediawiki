@@ -1,4 +1,5 @@
-= <font color="#000000">I</font><font color="#000509">n</font><font color="#000913">t</font><font color="#000E1C">r</font><font color="#001325">o</font><font color="#00172E">d</font><font color="#001C38">u</font><font color="#002041">c</font><font color="#00254A">t</font><font color="#002A53">i</font><font color="#002E5D">o</font><font color="#003366">n</font> =
+= [[CRIntroduction|<font color="#000000">I</font><font color="#000509">n</font><font color="#000913">t</font><font color="#000E1C">r</font><font color="#001325">o</font><font color="#00172E">d</font><font color="#001C38">u</font><font color="#002041">c</font><font color="#00254A">t</font><font color="#002A53">i</font><font color="#002E5D">o</font><font color="#003366">n</font>]] =
+
 <b>CHRIS is back...</b>
 <b>CHRIS 2.0 -Reloaded...</b>
 
