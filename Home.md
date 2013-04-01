@@ -1,6 +1,6 @@
 ![For Users](http://xtk.github.com/wikigfx/users.png) | ![For Developers](http://xtk.github.com/wikigfx/contrib.png)
 ---- | ----
-[[FirstLogin]] | [[Architecture]]
+[[Introduction]] | [[Architecture]]
 [[Plugins]] | [[PluginDevelopment]]
  | [[Installation]]
 
