@@ -59,11 +59,11 @@ So one option would be to return XML code when the `--xml` flag is passed to you
 ### Artwork
 A plugin needs two icons:
 * plugin.png
-** the icon for the plugin panel where users select the plugin
-** dimensions: 200x100, should be in the color of the category and clearly state the plugin name
+ * the icon for the plugin panel where users select the plugin
+ * dimensions: 200x100, should be in the color of the category and clearly state the plugin name
 * feed.png
-** the feed icon. Whenever a new feed of this plugin gets created, this icon will be used.
-** dimensions: 48x48, should be in the same color as the plugin.png icon
+ * the feed icon. Whenever a new feed of this plugin gets created, this icon will be used.
+ * dimensions: 48x48, should be in the same color as the plugin.png icon
 
 ## Execution Code
 Each plugin can do ***anything***. Think of plugins like stand-alone units. In fact, they are standalone executables or executable scripts. ChRIS does nothing else but run them with some parameters.
