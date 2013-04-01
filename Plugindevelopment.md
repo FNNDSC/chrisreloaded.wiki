@@ -141,4 +141,39 @@ class file_browser( Plugin ):
 
 The ```import```s and ```sys.path.append``` just make sure that we can find the plugin.py superclass. Then, ```class file_browser(Plugin):``` derives our new plugin file_browser from it. This classname should match the foldername and the name of the executable as shown before. So the file_browser class should be defined in a file ***plugins/file_browser/file_browser*** (no .py even so it's python code).
 
-### 2. Define
+### 2. Define some Plugin information
+Next, we define some plugin properties like Author, Title, Category etc. If you look at the XML example from above, you will see that these fields are defined in the XML. By setting the properties in Python, the plugin.py superclass knows what to setup.
+```
+  Plugin.AUTHORS = 'FNNDSC (dev@babyMRI.org)'
+  Plugin.TITLE = 'FileBrowser'
+  Plugin.CATEGORY = 'System'
+  Plugin.DESCRIPTION = 'Generate a file/directory browser on given path'
+  Plugin.DOCUMENTATION = 'http://wiki'
+  Plugin.LICENSE = 'Opensource (MIT)'
+  Plugin.VERSION = '0.1'
+```
+
+### 3. The RUN method
+```
+  def run( self, options ):
+    # do anything
+```
+The RUN method has to be defined since it performs the actual computation. Again, ***anything*** is possible here. The only important information is that ***all options are passed to it***. Some plugins even call another executable directly and just pass the options through.
+
+But what are these options? Let's take a look..
+
+### 4. The ENTRYPOINT, the OPTIONS and glueing it all together
+```
+if __name__ == "__main__":
+  plugin = file_browser()
+  plugin.add_parameter( 'Input', Plugin.STRING, '--dir', action='store', dest='DIR', help='directory to browse' )
+  ...
+  plugin.launch( sys.argv )
+```
+This code gets run whenever the plugin executable is executed. First, we create the instance of our defined class. Since our class derives from ```plugin.py```, we have now a bunch of methods available. For example ```.add_parameter(...)```.
+
+```.add_parameter(...)``` does a lot. So this is important actually. It adds a) commandline arguments similar to python argparse's add_argument method, b) it generates the XML for the XML2HTML/JS user interface generation and c) it adds an entry to our ***options*** collection which gets passed to the ***run*** method.
+
+So let's look at the arguments for ```.add_parameter(...)```. 
+
+Of course, there are different kinds of parameters.
