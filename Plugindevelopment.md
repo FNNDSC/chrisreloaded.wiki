@@ -170,9 +170,10 @@ if __name__ == "__main__":
   ...
   plugin.launch( sys.argv )
 ```
-This code gets run whenever the plugin executable is executed. First, we create the instance of our defined class. Since our class derives from ```plugin.py```, we have now a bunch of methods available. For example ```.add_parameter(...)```.
 
-```.add_parameter(...)``` does a lot. So this is important actually. It adds a) commandline arguments similar to python argparse's add_argument method, b) it generates the XML for the XML2HTML/JS user interface generation and c) it adds an entry to our ***options*** collection which gets passed to the ***run*** method.
+This code gets run whenever the plugin executable is executed. First, we create the instance of our defined class. Since our class derives from ```plugin.py```, we have now a bunch of methods available. For example ```.add_parameter(...)```
+
+***add_parameter(...)*** does a lot. So this is important actually. It adds a) commandline arguments similar to python argparse's add_argument method, b) it generates the XML for the XML2HTML/JS user interface generation and c) it adds an entry to our ***options*** collection which gets passed to the ***run*** method.
 
 So let's look at the arguments for ```.add_parameter(...)```. First argument is ***panel*** (here 'Input') which groups parameters together in panels. Second argument is the ***type***. Of course, there are different kinds of parameters. Currently we have:
 * ```Plugin.IMAGE```
@@ -201,6 +202,7 @@ Let's jump back to the ```run()``` method.
 ***All defined parameters*** are passed to the ```run()``` method by ChRIS. And not only that, ChRIS also passes the ***output*** parameter: This is the **output** folder where the plugin has to write all output files since it will be mapped to a feed. Only this data can be accessed by the user in the feed. 
 
 In the example, the ```run()```-method does the following:
+
 ```
   def run( self, options ):
 
@@ -210,4 +212,6 @@ In the example, the ```run()```-method does the following:
 
 First, some ```current_dir``` is defined and here it actually is not required. It is just shown to highlight how to access a plugin's own pluginfolder so that we could call other executable within this folder. Some plugins do that.
 
-Enough of the confusion, let's take a look at ```os.system('ln -s %s %s' % (options.DIR, options.output))```. This line runs a system command ```ln -s``` with two arguments. The first one is ***options.DIR***. Where does it come from? It was defined using the ```add_parameter(...)``` function (look again above) and is one of the arguments of our plugin. The second one is ***options.output*** and, as you know, gets passed by ChRIS to the run method. So ```ln -s``` is called with some flexible parameter and then the output directory of the feed. The ```--dir``` option was defined above as a ```Plugin.STRING```. This means in the ChRIS GUI there is a text field to enter a filepath. This filepath then get's linked into the feed output folder and *tada* the user can access the contents of the entered filepath through the feed.
+Enough of the confusion, let's take a look at ```os.system('ln -s %s %s' % (options.DIR, options.output))```. This line runs a system command ```ln -s``` with two arguments. The first one is ***options.DIR***. Where does it come from? It was defined using the ```add_parameter(...)``` function (look again above) and is one of the arguments of our plugin. The second one is ***options.output*** and, as you know, gets passed by ChRIS to the run method. 
+
+So on execution of the plugin, ```ln -s``` is called with some flexible parameter and then the output directory of the feed. The ```--dir``` option was defined above as a ```Plugin.STRING```. This means in the ChRIS GUI there is a text field to enter a filepath. This filepath then get's linked into the feed output folder and *tada* the user can access the contents of the entered filepath through the feed.
