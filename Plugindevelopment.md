@@ -207,5 +207,7 @@ In the example, the ```run()```-method does the following:
     current_dir = os.path.dirname(os.path.abspath(__file__))
     os.system('ln -s %s %s' % (options.DIR, options.output))
 ```
+
 First, some ```current_dir``` is defined and here it actually is not required. It is just shown to highlight how to access a plugin's own pluginfolder so that we could call other executable within this folder. Some plugins do that.
+
 Enough of the confusion, let's take a look at ```os.system('ln -s %s %s' % (options.DIR, options.output))```. This line runs a system command ```ln -s``` with two arguments. The first one is ***options.DIR***. Where does it come from? It was defined using the ```add_parameter(...)``` function (look again above) and is one of the arguments of our plugin. The second one is ***options.output*** and, as you know, gets passed by ChRIS to the run method. So ```ln -s``` is called with some flexible parameter and then the output directory of the feed. The ```--dir``` option was defined above as a ```Plugin.STRING```. This means in the ChRIS GUI there is a text field to enter a filepath. This filepath then get's linked into the feed output folder and *tada* the user can access the contents of the entered filepath through the feed.
