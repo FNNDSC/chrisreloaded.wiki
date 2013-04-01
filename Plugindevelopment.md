@@ -19,11 +19,54 @@ This means each plugin_folder must match an executable inside this folder.
 Everything related to the user experience is part of the User Interface component of a plugin. There is some ***artwork*** and the ***graphical user interface (GUI)***.
 
 ### Graphical User Interface
-The ChRIS web front-end probes each plugin for its graphical user interface.
+The ChRIS web front-end probes each plugin for its graphical user interface by running `plugins/PLUGIN_NAME/PLUGIN_NAME --xml`. The `--xml` flag should deliver a description of the GUI of a plugin. The XML is defined by the [***Slicer Execution Model***](http://www.slicer.org/slicerWiki/index.php/Slicer3:Execution_Model_Documentation).
 
+An example `--xml` output:
+
+```
+chris@chris:/chb/users/chris/src/chrisreloaded/plugins/recon_all (r1.3@97d2-)$>./recon_all --xml
+<?xml version="1.0" encoding="utf-8"?>
+<executable  memory="512">
+<category>Freesurfer</category>
+<title>Freesurfer Recon-All</title>
+<description>Reconstruct a brain using Freesurfer</description>
+<version>0.1</version>
+<documentation-url>http://wiki</documentation-url>
+<license>Opensource (MIT)</license>
+<contributor>FNNDSC (dev@babyMRI.org)</contributor>
+<version>0.1</version>
+<parameters>
+<label>Output Parameters</label>
+<directory>
+<channel>output</channel>
+<longflag>output</longflag>
+<label>The output folder</label>
+<description>The output folder</description>
+</directory>
+</parameters>
+<parameters>
+<label>Input</label>
+<image><label>MRI</label><longflag>--mri</longflag><description>the mri scan to reconstruct</description></image>
+</parameters>
+</executable>
+```
+ChRIS then transfers this XML internally to a HTML/JS layout using jQuery UI.
+
+So one option would be to return XML code when the `--xml` flag is passed to your plugin. This makes all 3D Slicer CLI modules work in connection with ChRIS.
+
+***Another option is to write your plugin in Python and deriving from the plugin.py superclass. This is the recommended way and has many advantages. See Plugin 101 down below.***
 
 ### Artwork
+A plugin needs two icons:
+* plugin.png
+** the icon for the plugin panel where users select the plugin
+** dimensions: 200x100, should be in the color of the category and clearly state the plugin name
+* feed.png
+** the feed icon. Whenever a new feed of this plugin gets created, this icon will be used.
+** dimensions: 48x48, should be in the same color as the plugin.png icon
 
 ## Execution Code
+Each plugin can do ***anything***. Think of plugins like stand-alone units. In fact, they are standalone executables or executable scripts. ChRIS does nothing else but run them with some parameters.
 
-...
+# Plugin 101
+So far the theory. Now let's take a look at an example.
