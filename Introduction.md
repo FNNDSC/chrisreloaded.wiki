@@ -15,6 +15,7 @@ We use ChRIS internally at the [FNNDSC at Boston Children's Hospital](http://chi
 Well, the system needs to be [installed](https://github.com/FNNDSC/chrisreloaded/wiki/Installation). Here are two short movies to give you an idea of ChRIS.
 * ChRIS Trailer (Todo: anonymize patient data)
 * ChRIS 1-minute rush (Todo: anonymize patient data)
+
 And here are some screenshots.
 * Welcome page
 * Feed
