@@ -12,4 +12,10 @@ Plugins have two components:
 ## User Interface
 Everything related to the user experience is part of the User Interface component of a plugin. There is some ***artwork*** and the ***graphical user interface (GUI)***.
 
+### Graphical User Interface
+.. Slicer Execution Model etc.
+
+
+### Artwork
+
 ## Execution Code
