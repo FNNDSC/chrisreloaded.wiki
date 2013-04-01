@@ -175,17 +175,23 @@ This code gets run whenever the plugin executable is executed. First, we create 
 ```.add_parameter(...)``` does a lot. So this is important actually. It adds a) commandline arguments similar to python argparse's add_argument method, b) it generates the XML for the XML2HTML/JS user interface generation and c) it adds an entry to our ***options*** collection which gets passed to the ***run*** method.
 
 So let's look at the arguments for ```.add_parameter(...)```. First argument is ***panel*** (here 'Input') which groups parameters together in panels. Second argument is the ***type***. Of course, there are different kinds of parameters. Currently we have:
-* IMAGE
+* ```Plugin.IMAGE```
  * will become a dropzone where the user can drop files and folders from a feed's filebrowser.
-* INTEGER
+* ```Plugin.INTEGER```
  * ..-2,-1,0,1,2,3,4,5... will be adjustable through a spinbox in the UI
-* DOUBLE
+* ```Plugin.DOUBLE```
  * ..-0.1,-0.00001,0.0,1.0.. will be adjustable through a spinbox in the UI
-* BOOLEAN
+* ```Plugin.BOOLEAN```
  * just TRUE/FALSE and represented by a checkbox
-* STRING
+* ```Plugin.STRING```
  * a free text entry field
-* COMBOBOX
+* ```Plugin.COMBOBOX```
  * a combobox with multiple values
 
+Then the third, and also very important, argument is the **flag**. This defines a) how to pass values via command-line and b) how the ChRIS launcher passes this parameter.
 
+The following parameters (default, action, dest, help) are actually derived from Python's [add_argument](http://docs.python.org/dev/library/argparse.html#the-add-argument-method) method. Maybe just as a note:
+* dest
+ * defines how to access the value in our ***run*** method. For example if ***dest='DIR'***, then in our run method we can access this value as ```options.DIR```. Of course, this has to be a valid variable name and spaces are not allowed.
+* help
+ * The help defines a special description for a parameter which gets shown when `--help` is passed to our plugin and also when the user hovers over the parameter in the ChRIS GUI. 
