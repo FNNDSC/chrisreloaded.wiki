@@ -17,9 +17,13 @@ Well, the system needs to be [installed](https://github.com/FNNDSC/chrisreloaded
 * ChRIS 1-minute rush (Todo: anonymize patient data)
 
 And here are some screenshots.
-* Welcome page
-* Feed
-* Feed details
+
+Login | Activity Feed | Feed Details | Mesh Preview | Volume Preview | Fiber Preview | Drag'n'Drop Plugin | Running Job | Sharing
+---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----
+[![](http://fnndsc.github.com/chrisshots/0_login_small.jpg)](http://fnndsc.github.com/chrisshots/0_login.png) | [![](http://fnndsc.github.com/chrisshots/1_activity_feed_small.jpg)](http://fnndsc.github.com/chrisshots/1_activity_feed.png) | [![](http://fnndsc.github.com/chrisshots/2_feed_details_small.jpg)](http://fnndsc.github.com/chrisshots/2_feed_details.png) | [![](http://fnndsc.github.com/chrisshots/3_meshpreview_small.jpg)](http://fnndsc.github.com/chrisshots/3_meshpreview.png) | [![](http://fnndsc.github.com/chrisshots/4_volumepreview_small.jpg)](http://fnndsc.github.com/chrisshots/4_volumepreview.png) | [![](http://fnndsc.github.com/chrisshots/5_trackpreview_small.jpg)](http://fnndsc.github.com/chrisshots/5_trackpreview.png) | [![](http://fnndsc.github.com/chrisshots/6_freesurfer_dragndrop_small.jpg)](http://fnndsc.github.com/chrisshots/6_freesurfer_dragndrop.png) |
+[![](http://fnndsc.github.com/chrisshots/7_runningjob_small.jpg)](http://fnndsc.github.com/chrisshots/7_runningjob.png) |
+[![](http://fnndsc.github.com/chrisshots/8_sharing_small.jpg)](http://fnndsc.github.com/chrisshots/8_sharing.png)
+
 
 # I want to use ChRIS!
 You have to [install](https://github.com/FNNDSC/chrisreloaded/wiki/Installation) ChRIS! Everything is free to use and open source! Maybe the best thing is to drop an [email](mailto:dev@babymri.org) first.
