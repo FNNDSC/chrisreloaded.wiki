@@ -1,4 +1,4 @@
-ChRIS comes with a bunch of plugins which can operate on your data. The plugins are grouped in categories:
+ChRIS comes with a bunch of plugins (16 right now) which can operate on your data. The plugins are grouped in categories:
 
 # 3D Slicer
 
