@@ -174,6 +174,18 @@ This code gets run whenever the plugin executable is executed. First, we create 
 
 ```.add_parameter(...)``` does a lot. So this is important actually. It adds a) commandline arguments similar to python argparse's add_argument method, b) it generates the XML for the XML2HTML/JS user interface generation and c) it adds an entry to our ***options*** collection which gets passed to the ***run*** method.
 
-So let's look at the arguments for ```.add_parameter(...)```. 
+So let's look at the arguments for ```.add_parameter(...)```. First argument is ***panel*** (here 'Input') which groups parameters together in panels. Second argument is the ***type***. Of course, there are different kinds of parameters. Currently we have:
+* IMAGE
+ * will become a dropzone where the user can drop files and folders from a feed's filebrowser.
+* INTEGER
+ * ..-2,-1,0,1,2,3,4,5... will be adjustable through a spinbox in the UI
+* DOUBLE
+ * ..-0.1,-0.00001,0.0,1.0.. will be adjustable through a spinbox in the UI
+* BOOLEAN
+ * just TRUE/FALSE and represented by a checkbox
+* STRING
+ * a free text entry field
+* COMBOBOX
+ * a combobox with multiple values
 
-Of course, there are different kinds of parameters.
+
