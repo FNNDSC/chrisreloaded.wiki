@@ -4,15 +4,15 @@ ChRIS comes with a bunch of plugins which can operate on your data. The plugins 
 
 This category holds CLI modules from [3D Slicer](http://slicer.org).
 
-## BRAINSFit
+### BRAINSFit
 
 The BRAINSFit General Registration can be used to register two images to a common space. Documentation: http://www.slicer.org/slicerWiki/index.php/Documentation/4.2/Modules/BRAINSFit
 
-## Checker BoardFilter
+### Checker BoardFilter
 
 The Checker BoardFilter can be used to compare the alignment of two images (f.e. after registration). Documentation: http://www.slicer.org/slicerWiki/index.php/Documentation/4.2/Modules/CheckerBoardFilter
 
-## Resample ScalarVolume
+### Resample ScalarVolume
 
 The Resample ScalarVolume module can resample a given image by modifying the voxel size (spacing). Documentation: http://www.slicer.org/slicerWiki/index.php/Documentation/4.2/Modules/ResampleScalarVolume
 
@@ -20,15 +20,15 @@ The Resample ScalarVolume module can resample a given image by modifying the vox
 
 This category groups plugins which operate of Diffusion MRI data.
 
-## Connectome
+### Connectome
 
 This plugin enables access to the [Connectome Mapping Toolkit (CMTK)](http://www.cmtk.org/about/start). Given a DTI scan and a T1, it maps the connectome.
 
-## Fyborg
+### Fyborg
 
 Fyborg runs on top of either the Connectome plugin or the Freesurfer Recon-All and the Diffusion Toolkit. It enables a neighborhood look-around method when mapping connectivity and creates connectivity matrices as well as automatic structural as well as fiber ROIs.
 
-## Tractography (Diffusion Toolkit)
+### Tractography (Diffusion Toolkit)
 
 Tractography creates streamlines from DTI images by using the [Diffusion Toolkit reconstruction](http://trackvis.org/dtk/).
 
@@ -36,7 +36,7 @@ Tractography creates streamlines from DTI images by using the [Diffusion Toolkit
 
 Functional MRI plugins reside in this category.
 
-## fcMRI
+### fcMRI
 
 This plugin performs Resting State Connectivity Analysis.
 
@@ -44,11 +44,11 @@ This plugin performs Resting State Connectivity Analysis.
 
 This category holds modules from the [Freesurfer](http://ftp.nmr.mgh.harvard.edu/) package for brain reconstruction.
 
-## MRI Convert
+### MRI Convert
 
 MRI Convert can convert images to a different format. For example DICOM to NIfTI (.nii).
 
-## Recon All
+### Recon All
 
 This plugin provides a full-blown reconstruction of a structural MRI scan featuring automatic segmentation, modeling and labeling. Documentation: http://surfer.nmr.mgh.harvard.edu/fswiki/recon-all
 
@@ -56,11 +56,11 @@ This plugin provides a full-blown reconstruction of a structural MRI scan featur
 
 All plugins related to PACS access.
 
-## Pacs Pull
+### Pacs Pull
 
 The Pacs Pull plugin retrieves data from a PACS system.
 
-## Pacs Push
+### Pacs Push
 
 The Pacs Push plugin can submit DICOM data to a PACS listener. This module can be used to import external DICOM data in the ChRIS system.
 
@@ -68,7 +68,7 @@ The Pacs Push plugin can submit DICOM data to a PACS listener. This module can b
 
 Registration related plugins are grouped in this category (if they are not part of 3D Slicer or Freesurfer).
 
-## Fetal Moco
+### Fetal Moco
 
 The Fetal Moco plugin enables Fetal MRI Motion Correction by using 3 orthogonal scans and combining them using the super resolution principle.
 
@@ -76,7 +76,7 @@ The Fetal Moco plugin enables Fetal MRI Motion Correction by using 3 orthogonal 
 
 Search-related functionality is available in this category.
 
-## Search
+### Search
 
 This database search plugin enables one-click access to the internal database of ChRIS. Several filters can be configured.
 
@@ -84,14 +84,14 @@ This database search plugin enables one-click access to the internal database of
 
 The system category groups tools for interacting with System components.
 
-## File Browser
+### File Browser
 
 The File Browser plugin creates a feed with a view on a specific directory. This enables access to data in home folders or anywhere else on the filesystem.
 
-## Mail
+### Mail
 
 The Mail plugin can send (anonymized) emails from the ChRIS system. Perfect for an April Fool's Day.
 
-## Note
+### Note
 
 The Note plugin creates a feed with HTML formatted notes. This is different then the feed associated notes.
