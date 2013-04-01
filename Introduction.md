@@ -22,4 +22,4 @@ And here are some screenshots.
 * Feed details
 
 # I want to use ChRIS!
-You have to [install](https://github.com/FNNDSC/chrisreloaded/wiki/Installation) ChRIS! Everything is free to use and open source! Maybe the best thing is to drop an [email](dev@babymri.org) first.
+You have to [install](https://github.com/FNNDSC/chrisreloaded/wiki/Installation) ChRIS! Everything is free to use and open source! Maybe the best thing is to drop an [email](mailto:dev@babymri.org) first.
