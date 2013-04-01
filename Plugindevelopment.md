@@ -19,3 +19,5 @@ Everything related to the user experience is part of the User Interface componen
 ### Artwork
 
 ## Execution Code
+
+...
