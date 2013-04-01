@@ -68,5 +68,77 @@ A plugin needs two icons:
 ## Execution Code
 Each plugin can do ***anything***. Think of plugins like stand-alone units. In fact, they are standalone executables or executable scripts. ChRIS does nothing else but run them with some parameters.
 
+One of the parameters is the ***output*** folder. The plugin has to store all output data at this location so that users can access it in their feed.
+
 # Plugin 101
 So far the theory. Now let's take a look at an example.
+
+## The plugin.py SuperClass
+
+The plugin.py SuperClass enables pain-less writing of plugins in pure Python. There is no need to write any XML when using this class.
+
+Let's look at an example: Here is the full code for the **fileBrowser** plugin.
+
+```
+#!/usr/bin/env python
+#
+#       __ _ _     ______                                 
+#     / _(_) |    | ___ \                                
+#    | |_ _| | ___| |_/ /_ __ _____      _____  ___ _ __ 
+#    |  _| | |/ _ \ ___ \ '__/ _ \ \ /\ / / __|/ _ \ '__|
+#    | | | | |  __/ |_/ / | | (_) \ V  V /\__ \  __/ |   
+#    |_| |_|_|\___\____/|_|  \___/ \_/\_/ |___/\___|_|   
+#
+# (c) 2012 Fetal-Neonatal Neuroimaging & Developmental Science Center
+#                   Boston Children's Hospital
+#
+#              http://childrenshospital.org/FNNDSC/
+#                        dev@babyMRI.org
+#
+
+# import the plugin.py superclass
+import os, sys
+sys.path.append( os.path.join(os.path.dirname(__file__), '../') )
+from plugin import Plugin
+
+class file_browser( Plugin ):
+  '''
+  '''
+  Plugin.AUTHORS = 'FNNDSC (dev@babyMRI.org)'
+  Plugin.TITLE = 'FileBrowser'
+  Plugin.CATEGORY = 'System'
+  Plugin.DESCRIPTION = 'Generate a file/directory browser on given path'
+  Plugin.DOCUMENTATION = 'http://wiki'
+  Plugin.LICENSE = 'Opensource (MIT)'
+  Plugin.VERSION = '0.1'
+
+  def run( self, options ):
+
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    os.system('ln -s %s %s' % (options.DIR, options.output))
+
+# ENTRYPOINT
+if __name__ == "__main__":
+  plugin = file_browser()
+  plugin.add_parameter( 'Input', Plugin.STRING, '--dir', action='store', dest='DIR', help='directory to browse' )
+  plugin.status = 100 # no cluster job monitoring to mark a feed instantly as done
+  plugin.launch( sys.argv )
+```
+
+And now in detail...
+
+### 1. Import the plugin.py superclass and derive from it
+```
+#!/usr/bin/env python
+...
+# import the plugin.py superclass
+import os, sys
+sys.path.append( os.path.join(os.path.dirname(__file__), '../') )
+from plugin import Plugin
+
+class file_browser( Plugin ):
+```
+
+The ```import```s and ```sys.path.append``` just make sure that we can find the plugin.py superclass. Then, ```class file_browser(Plugin):``` derives our new plugin file_browser from it. This classname should match the foldername and the name of the executable as shown before. So the file_browser class should be defined in a file ***plugins/file_browser/file_browser*** (no .py even so it's python code).
+
+### 2. Define
