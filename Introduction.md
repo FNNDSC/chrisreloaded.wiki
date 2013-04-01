@@ -6,7 +6,7 @@
 ChRIS stands for Children's Hospital Research Integration System.
 
 # What can I use ChRIS for?
-While the name implies usage in a hospital environment, there is no true limitation of use-cases. ChRIS is basically a system which allows users to process data in any way. **We mainly use ChRIS to perform image processing on medical data but modifying, analyzing and operating on any kind of data is possible.** The strength of ChRIS is a _very easy to use interface_ accessible through a web site bundling one-click access to cluster processing with collaborative features.
+While the name implies usage in a hospital environment, there is no true limitation of use-cases. ChRIS is basically a system which allows users to process data in any way. **We mainly use ChRIS to perform image processing on medical data but modifying, analyzing and operating on any kind of data is possible.** The strength of ChRIS is a _very easy to use interface_ accessible through a web site bundling one-click access to cluster processing with collaborative features. **ChRIS comes with a bunch of [processing plugins](https://github.com/FNNDSC/chrisreloaded/wiki/Plugins).**
 
 # Is ChRIS used?
 We use ChRIS internally at the [FNNDSC at Boston Children's Hospital](http://childrenshospital.org/FNNDSC) to enable our researchers image processing on our backend cluster in a convenient way (meaning without the requirement of using a terminal or unix commands).
