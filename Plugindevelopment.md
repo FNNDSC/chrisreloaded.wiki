@@ -1,4 +1,4 @@
-## [[Command-line plugins|Plugingeneral]]
+## [[Command-line plugins|Plugincli]]
 
 What is a plugin? How do I write my own plugin? etc.
 ## [[Interactive plugins|Plugininteractive]]
