@@ -32,7 +32,7 @@ ChRIS performs the followin steps when we click on the "submit" button of an int
  1. Destroy plugin/connections with the **destroy()** method.
  2. Modify the divs layout back to original state.
 
-## Notes on **Hybrid plugin**
+## Notes on hybrid plugin
 You will have to turn ON the "force" flag if you want to submit a CLI job from an interactive plugin.
 ``` 
 // trigger submit with "True"
