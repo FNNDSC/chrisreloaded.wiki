@@ -1,3 +1,5 @@
+[[Plugingeneral]]
+[[Plugininteractive]]
 Plugins enable any kind of processing in ChRIS. It is easy to create new plugins.
 
 # Example
