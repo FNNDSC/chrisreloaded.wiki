@@ -1,5 +1,5 @@
 ## [[Command-line plugins|Plugincli]]
 
-What is a plugin? How do I write my own plugin? etc.
+What is a plugin? How do I write my own plugin?
 ## [[Interactive plugins|Plugininteractive]]
 Wait, I want to do more with my plugin!
