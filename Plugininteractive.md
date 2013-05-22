@@ -11,7 +11,7 @@ All you need is:
 A ***Hello World*** plugin is available here:
 https://github.com/FNNDSC/chrisreloaded/tree/master/doc/hello_world_interactive
 
-***It covers everything you need to create an awesome interactive plugin!***
+***It covers everything you need to create an AWESOME interactive plugin!***
 
 And that's it! The ChRIS infrastructure takes care of the rest! 
 
