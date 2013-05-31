@@ -4,11 +4,7 @@
 **Stand-alone:** No | **License:** Opensource (MIT)
 **Interactive:** No | 
 
-
-
-**FNNDSC Dev Team(dev@babymri.org)**
 ## Description
-
 Plugin to search **in the ChRIS database** for data-sets matching the search string.
 
 It compares the search string to:
@@ -22,7 +18,6 @@ If the modality matches, it returns only this single data-set.
 **It only supports single string search yet:** _**'hello world'**_ will be interpreted as **_'hello'_** by the search plugin.
 
 ## Usage
-
 * 
 * 
 
