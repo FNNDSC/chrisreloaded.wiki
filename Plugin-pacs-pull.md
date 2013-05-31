@@ -4,9 +4,19 @@
 **Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/pacs_pull)
 **Interactive:** No | **License:** Opensource (MIT)
 ## Description
-Simply stated, the plugin is called with a target directory containing DICOM files. These files are scanned for any series of specific diffusion sequences. If any such sequences are found, the script starts a pipeline process that performs a tractography reconstruction.
+Pull data from a PACS system to your ChRIS server.
 
+Retrieve data based on:
+* **Patient:** MRN, Name
+* **Series:** Date, Modality, Station, Study description, Series description
+
+Advanced queries mechanism to search over:
+* **Multiple patients:** in the MRN field, multiple MRN separated by a white space (MRN1 MRN2 MRN2 ...)
+* **Series over a time period:** in the DATE field, start and end date separated by a white space (yyyy-mm-dd yyyy-mm-dd)
 ## Usage
+aet
+ip
+port
 1. Drag and drop a directory containing the diffusion images from the feed panel to the input dti field.
 2. Tune the parameters.
 3. Start the plugin.
