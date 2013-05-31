@@ -12,7 +12,7 @@ Retrieve data based on:
 
 Advanced queries mechanism to search over:
 * **Multiple patients:** in the MRN field, multiple MRN separated by a white space (MRN1 MRN2 MRN2 ...)
-* **Series over a time period:** in the DATE field, start and end date separated by a white space (yyyy-mm-dd yyyy-mm-dd)
+* **Series over a time period:** in the DATE field, start and end date separated by a white space (yyyymmdd yyyymmdd)
 
 Filter output data in real-time for even more control.
 
@@ -22,6 +22,10 @@ Filter output data in real-time for even more control.
 3. Start the plugin.
 4. Check the data-sets of interest.
 5. Hit the 'Pull Selection' button.
+
+**Date:** **20130101-20130501** returns all data-sets acquired between **01-01-2013** and **05-01-2013**.
+
+**Name:** **Nicolas** returns all data-sets where the patient first or last name is **Nicolas**. It will not return anything if the patient name contains **Nicolas**, for instance, **Nicolasete**.
 
 ## Output
 
