@@ -12,7 +12,7 @@ Retrieve data based on:
 
 Advanced queries mechanism to search over:
 * **Multiple patients:** in the MRN field, multiple MRN separated by a white space (MRN1 MRN2 MRN2 ...)
-* **Series over a time period:** in the DATE field, start and end date separated by a white space (yyyymmdd yyyymmdd)
+* **Series over a time period:** in the DATE field, start and end date separated by a white space (yyyymmdd-yyyymmdd)
 
 Filter output data in real-time for even more control.
 
