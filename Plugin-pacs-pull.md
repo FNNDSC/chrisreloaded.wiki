@@ -25,7 +25,7 @@ Filter output data in real-time for even more control.
 
 **Date:** **20130101-20130501** returns all data-sets acquired between **01-01-2013** and **05-01-2013**.
 
-**Name:** **Nicolas** returns all data-sets where the patient first or last name is **Nicolas**. It will not return anything if the patient name contains **Nicolas**, for instance, **Nicolasete**.
+**Name:** **Nico** returns all data-sets where the patient first or last name is **Nico**. It will not return anything if the patient name contains **Nico**, for instance, **Nicolas**.
 
 ## Output
 
