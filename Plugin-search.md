@@ -1,9 +1,8 @@
 ![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/search/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
 ---- | ----
 **Current version:** 0.3 | **Category:** System
-**Stand-alone:** No | **License:** Opensource (MIT)
-**Interactive:** No | 
-
+**Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/search)
+**Interactive:** No | **License:** Opensource (MIT)
 ## Description
 Plugin to search **in the ChRIS database** for data-sets matching the search string.
 
