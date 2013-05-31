@@ -1,7 +1,7 @@
-
+![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/search/plugin.png?raw=true)
 ## Description
 
-![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/search/plugin.png?raw=true)
+**Stand-alone:** No
 
 **Run:** Local
 
