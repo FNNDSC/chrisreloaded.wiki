@@ -42,6 +42,8 @@ Simply stated, the plugin is called with a target directory containing DICOM fil
 * **Invert Y Gradient:** Invert the X column in the gradient file.
 * **Invert Z Gradient:** Invert the X column in the gradient file.
 
+## Output
+
 ## Implementation
 
 It is a 2 steps process:
