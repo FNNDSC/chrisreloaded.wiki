@@ -56,7 +56,7 @@ This plugin provides a full-blown reconstruction of a structural MRI scan featur
 
 All plugins related to PACS access.
 
-### Pacs Pull
+### [[Pacs Pull|plugin-pacs-pull]]
 
 The Pacs Pull plugin retrieves data from a PACS system.
 
