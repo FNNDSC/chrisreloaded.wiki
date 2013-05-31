@@ -13,8 +13,25 @@ Simply stated, the plugin is called with a target directory containing DICOM fil
 
 ###Tuning the parameters
 **General:**
-* ad
-* asd
+* Angle threshold: Threshold angle for tracking.
+* Reconstruction algorithm: Specifies the reconstruction algorithm.
+* Image model: Specifies the model to use.
+* Eddy Correction: If checked, perform eddy current correction when creating the track volume.
+
+**1st Mask Filter:**
+* Mask 1: Selects which volume to use as a mask image 1.
+* Mask 1 lower threshold: The lower cutoff threshold on mask image 1. To use the entire 
+        volume, use '0.0'. This option only has an effect if the mask is not 'dwi'.
+* Mask 1 upper threshold: The upper cutoff threshold on mask image 1. To use the entire 
+        volume, use '1.0'. This option only has an effect if the mask is not 'dwi'.
+
+**1st Mask Filter:**
+* Use Mask 2: If checked, will use the mask 2 filter.
+* Mask 2: Selects which volume to use as a mask image 2.
+* Mask 2 lower threshold: The lower cutoff threshold on mask image 2. To use the entire 
+        volume, use '0.0'. This option only has an effect if the mask is not 'dwi'.
+* Mask 2 upper threshold: The upper cutoff threshold on mask image 2. To use the entire 
+        volume, use '1.0'. This option only has an effect if the mask is not 'dwi'.
 
 ## Implementation
 
