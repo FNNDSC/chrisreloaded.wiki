@@ -44,18 +44,7 @@ Simply stated, the plugin is called with a target directory containing DICOM fil
 
 ## Implementation
 
-collect
+It is a 2 steps process:
 
-stage
-
-stage
-
-stage
-
-_search_ python file is a simple interface to the _search.php_ script.
-
-The _search.php_ script builds a complex SQL query with ChRIS' mapper class.
-
-The SQL query returns all data-sets that match the search string somehow (patient name, modality, etc.).
-
-The SQL output it then processed to create relevant symbolic links so the user can access the matches from his plugin result.
+1. **dicom_seriesCollect.bash:** Collect a DICOM series from a given directory.
+2. **dcm2trk.bash:** Convert the series to a 'trackvis' trk file (including eddy current correction).
