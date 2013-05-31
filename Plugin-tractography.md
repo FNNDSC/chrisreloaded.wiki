@@ -47,4 +47,9 @@ Simply stated, the plugin is called with a target directory containing DICOM fil
 It is a 2 steps process:
 
 1. **dicom_seriesCollect.bash:** Collect a DICOM series from a given directory.
-2. **dcm2trk.bash:** Convert the series to a 'trackvis' trk file (including eddy current correction).
+2. **dcm2trk.bash:** Convert the series to a 'trackvis' trk file in 4 or 5 steps (depending on eddy current correction).
+ 1. mri_convert (FreeSurfer)
+ 2. eddy_correction (DTK)
+ 3. dti_recon (DTK)
+ 4. dti_tracker (DTK)
+ 5. spline_filter (DTK)
