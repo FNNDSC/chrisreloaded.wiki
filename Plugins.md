@@ -72,17 +72,13 @@ Registration related plugins are grouped in this category (if they are not part 
 
 The Fetal Moco plugin enables Fetal MRI Motion Correction by using 3 orthogonal scans and combining them using the super resolution principle.
 
-# Search
-
-Search-related functionality is available in this category.
-
-### [Search][plugin_search]
-
-This database search plugin enables one-click access to the internal database of ChRIS. Several filters can be configured.
-
 # System
 
 The system category groups tools for interacting with System components.
+
+### [[Search|plugin_search]]
+
+This database search plugin enables one-click access to the internal database of ChRIS. Several filters can be configured.
 
 ### File Browser
 
