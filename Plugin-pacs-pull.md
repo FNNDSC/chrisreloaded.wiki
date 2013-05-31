@@ -17,9 +17,11 @@ Advanced queries mechanism to search over:
 Filter output data in real-time for even more control.
 
 ## Usage
-1. Drag and drop a directory containing the diffusion images from the feed panel to the input dti field.
-2. Tune the parameters.
+1. Set Simple/Advanced search parameters as expected.
+2. Make sure Settings are properly configured.
 3. Start the plugin.
+4. Check the data-sets of interest.
+5. Hit the 'Pull Selection' button.
 
 ## Output
 
