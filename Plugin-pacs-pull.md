@@ -31,12 +31,11 @@ Filter output data in real-time for even more control.
 
 ## Implementation
 
-It is a 2 steps process:
+It is a 3 steps process:
 
-1. **dicom_seriesCollect.bash:** Collect a DICOM series from a given directory.
-2. **dcm2trk.bash:** Convert the series to a 'trackvis' trk file in 4 or 5 steps (depending on eddy current correction).
- 1. mri_convert (FreeSurfer)
- 2. eddy_correction (DTK)
- 3. dti_recon (DTK)
- 4. dti_tracker (DTK)
- 5. spline_filter (DTK)
+1. **query.php:** Collect all data-sets than match the parameters.
+2. **interactive plugin:** Display all the results. User should check data of interest then hit 'Pull Selection'.
+3. **process.php:** Pull first selected data-sets one by one. If one data-set is not available, it tries 5 times to pull it before skipping it and pulling the next data-set. (back to step 3 with a the next data-set)
+4. **chris/controller/pacs.listener/handler.php:** Process incoming series and put them in the right location.
+5. **process.php:** Create all file system links for user-friendly interaction.
+6. back to step 3 until we loop through all the data-sets.
