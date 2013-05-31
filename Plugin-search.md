@@ -1,4 +1,12 @@
-![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/search/plugin.png?raw=true)
+![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/search/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
+---- | ----
+**Current version:** 0.3 | **Category:** System
+**Stand-alone:** No | **License:** Opensource (MIT)
+**Interactive:** No | 
+
+
+
+**FNNDSC Dev Team(dev@babymri.org)**
 ## Description
 
 Plugin to search **in the ChRIS database** for data-sets matching the search string.
@@ -18,22 +26,4 @@ If the modality matches, it returns only this single data-set.
 * 
 * 
 
-## Characteristics
-
-**Current version:** 0.3
-
-**Stand-alone:** No
-
-**Run:** Local
-
-**Interactive:** Yes
-
-**Category:** System
-
-**License:** Opensource (MIT)
-
 ## Implementation
-
-### Authors
-
-### License
