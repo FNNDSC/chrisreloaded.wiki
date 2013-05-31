@@ -22,3 +22,11 @@ Enter your search string in the search box and start the plugin.
 * <b><i>MR CT</i></b> will return patients whose name contains <i>MR</i>, series where description contains <i>MR</i>, series where modality contains <i>MR</i>
 
 ## Implementation
+
+_search_ python file is a simple interface to the _search.php_ script.
+
+The _search.php_ script builds a complex SQL query with ChRIS' mapper class.
+
+The SQL query returns all data-sets that match the search string somehow (patient name, modality, etc.).
+
+The SQL output it then processed to create relevant symbolic links so the user can access the matches from his plugin result.
