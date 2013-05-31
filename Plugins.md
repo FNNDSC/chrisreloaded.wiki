@@ -28,7 +28,7 @@ This plugin enables access to the [Connectome Mapping Toolkit (CMTK)](http://www
 
 Fyborg runs on top of either the Connectome plugin or the Freesurfer Recon-All and the Diffusion Toolkit. It enables a neighborhood look-around method when mapping connectivity and creates connectivity matrices as well as automatic structural as well as fiber ROIs.
 
-### Tractography (Diffusion Toolkit)
+### [[Tractography|plugin-tractography]]
 
 Tractography creates streamlines from DTI images by using the [Diffusion Toolkit reconstruction](http://trackvis.org/dtk/).
 
