@@ -11,7 +11,8 @@ Simply stated, the plugin is called with a target directory containing DICOM fil
 2. Tune the parameters.
 3. Start the plugin.
 
-**Tuning the parameters:**
+###Tuning the parameters
+**General:**
 * ad
 * asd
 
