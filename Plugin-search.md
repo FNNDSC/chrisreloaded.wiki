@@ -17,11 +17,12 @@ If the modality matches, it returns only this single data-set.
 **It only supports single string search yet:** _**'hello world'**_ will be interpreted as **_'hello'_** by the search plugin.
 
 ## Usage
-Enter your search string in the search box.
+1. Enter your search string in the search box.
+2. Start the plugin.
 
-Start the plugin.
-* <b><i>1982</i></b> will return patients born in <i>1982</i>, patient whose MRN contains <i>1982</i>, series where description contains <i>1982</i><br/>
-* <b><i>MR CT</i></b> will return patients whose name contains <i>MR</i>, series where description contains <i>MR</i>, series where modality contains <i>MR</i>
+<b><i>1982</i></b> will return patients born in <i>1982</i>, patient whose MRN contains <i>1982</i>, series where description contains <i>1982</i><br/>
+
+<b><i>MR CT</i></b> will return patients whose name contains <i>MR</i>, series where description contains <i>MR</i>, series where modality contains <i>MR</i>
 
 ## Implementation
 
