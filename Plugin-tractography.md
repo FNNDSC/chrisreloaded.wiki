@@ -1,27 +1,31 @@
 ![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/tractography/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
 ---- | ----
-**Current version:** 0.3 | **Category:** System
-**Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/search)
+**Current version:** 0.1 | **Category:** Diffusion
+**Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/tractography)
 **Interactive:** No | **License:** Opensource (MIT)
 ## Description
-Plugin to search **in the ChRIS database** for data-sets matching the search string.
-
-It compares the search string to:
-* **Patient:** Name, DOB (yyyy-mm-dd), MRN, Sex, Age</li>
-* **Series:** Description, Location, Modality, Date (yyyy-mm-dd)</li>
-
-If a patient name matches, it returns all the data-sets associated to the patient.
-
-If the modality matches, it returns only this single data-set.
-
-**It only supports single string search yet:** _**'hello world'**_ will be interpreted as **_'hello'_** by the search plugin.
+Simply stated, the plugin is called with a target directory containing DICOM files. These files are scanned for any series of specific diffusion sequences. If any such sequences are found, the script starts a pipeline process that performs a tractography reconstruction, slices the resultant into a set of images, converts these back to DICOM and transmits these to a target server.
 
 ## Usage
-Enter your search string in the search box and start the plugin.
-* <b><i>1982</i></b> will return patients born in <i>1982</i>, patient whose MRN contains <i>1982</i>, series where description contains <i>1982</i><br/>
-* <b><i>MR CT</i></b> will return patients whose name contains <i>MR</i>, series where description contains <i>MR</i>, series where modality contains <i>MR</i>
+1. Drag and drop a directory containing the diffusion images from the feed panel.
+
+2. Tune the parameters.
+
+3. Start the plugin.
+
+**Tuning the parameters:**
+* ad
+* asd
 
 ## Implementation
+
+collect
+
+stage
+
+stage
+
+stage
 
 _search_ python file is a simple interface to the _search.php_ script.
 
