@@ -1,6 +1,6 @@
 ![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/pacs_pull/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
 ---- | ----
-**Current version:** 0.2 | **Category:** PACS
+**Current version:** 0.3 | **Category:** PACS
 **Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/pacs_pull)
 **Interactive:** Yes | **License:** Opensource (MIT)
 ## Description
