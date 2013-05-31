@@ -7,10 +7,8 @@
 Simply stated, the plugin is called with a target directory containing DICOM files. These files are scanned for any series of specific diffusion sequences. If any such sequences are found, the script starts a pipeline process that performs a tractography reconstruction, slices the resultant into a set of images, converts these back to DICOM and transmits these to a target server.
 
 ## Usage
-1. Drag and drop a directory containing the diffusion images from the feed panel.
-
+1. Drag and drop a directory containing the diffusion images from the feed panel to the input dti field.
 2. Tune the parameters.
-
 3. Start the plugin.
 
 **Tuning the parameters:**
