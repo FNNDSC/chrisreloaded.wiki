@@ -9,8 +9,9 @@ Perform a full diffusion MRI processing pipeline, from raw Diffusion/T1/T2 data 
 
 ## Usage
 1. Drag and drop a directory containing the diffusion images from the feed panel to the input dti field.
-2. Tune the parameters.
-3. Start the plugin.
+2. Drag and drop a directory containing the structural images from the feed panel to the input t1 field.
+3. Tune the parameters.
+4. Start the plugin.
 
 ###Tuning the parameters
 **General:**
