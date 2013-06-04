@@ -20,7 +20,7 @@ The Resample ScalarVolume module can resample a given image by modifying the vox
 
 This category groups plugins which operate of Diffusion MRI data.
 
-### Connectome
+### [[Connectome|plugin-connectome]]
 
 This plugin enables access to the [Connectome Mapping Toolkit (CMTK)](http://www.cmtk.org/about/start). Given a DTI scan and a T1, it maps the connectome.
 
