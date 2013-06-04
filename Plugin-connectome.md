@@ -52,4 +52,4 @@ It is a 2 steps process:
 
 1. **dicom_seriesCollect.bash:** Collect a DICOM series from a given directory.
 2. **[[dcm2trk.bash|https://github.com/FNNDSC/chrisreloaded/wiki/Plugin-tractography]]:** Convert the series to a 'trackvis' trk file in 4 or 5 steps (depending on eddy current correction).
-3. **connectome_web.py:**
+3. **connectome_web.py:** Run the connectome lausanne pipeline (v1.1) with defaults parameters. (https://github.com/LTS5/cmp)
