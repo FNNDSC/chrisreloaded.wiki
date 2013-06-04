@@ -1,7 +1,7 @@
-![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/tractography/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
+![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/connectome/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
 ---- | ----
 **Current version:** 0.1 | **Category:** Diffusion
-**Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/tractography)
+**Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/connectome)
 **Interactive:** No | **License:** Opensource (MIT)
 ## Description
 Simply stated, the plugin is called with a target directory containing DICOM files. These files are scanned for any series of specific diffusion sequences. If any such sequences are found, the script starts a pipeline process that performs a tractography reconstruction.
