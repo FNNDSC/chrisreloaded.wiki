@@ -1,4 +1,4 @@
-![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/tractography/plugin.png?raw=true) | Developped and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
+![Search plugin art](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/tractography/plugin.png?raw=true) | Developed and maintained by:<br/> **FNNDSC Dev Team (dev@babymri.org)**
 ---- | ----
 **Current version:** 0.1 | **Category:** Diffusion
 **Stand-alone:** No | **Source:** [here](https://github.com/FNNDSC/chrisreloaded/tree/master/plugins/tractography)
