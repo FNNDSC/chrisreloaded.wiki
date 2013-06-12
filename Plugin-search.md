@@ -14,7 +14,7 @@ If a patient name matches, it returns all the data-sets associated to the patien
 
 If the modality matches, it returns only this single data-set.
 
-**It supports multiple string search :** _**'hello world'**_ will look for all matches for **_'hello'_** and for **_'world'_** separatly.
+**It supports multiple string search :** _**'hello world'**_ will look for all matches for **_'hello'_** and for **_'world'_**.
 
 ## Usage
 1. Enter your search string in the search box.
