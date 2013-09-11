@@ -80,10 +80,6 @@ The system category groups tools for interacting with System components.
 
 This database search plugin enables one-click access to the internal database of ChRIS. Several filters can be configured.
 
-### [[File Uploader|plugin-file-uploader]]
-
-This plugins allow user to upload file to the ChRIS server.
-
 ### File Browser
 
 The File Browser plugin creates a feed with a view on a specific directory. This enables access to data in home folders or anywhere else on the filesystem.
