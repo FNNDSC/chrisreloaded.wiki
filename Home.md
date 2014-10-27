@@ -3,6 +3,7 @@
 [[Introduction]] | [[Architecture]]
 [[Plugins]] | [[Plugin Development|PluginDevelopment]]
  | [[Installation]]
+ | [[Database]]
 
 
                         
