@@ -1,12 +1,12 @@
 ![For Users](http://xtk.github.com/wikigfx/users.png)
-## [[Introduction]]
-## [[Plugins]]
+### 1. [[Introduction]]
+### 2. [[Plugins]]
 
 ![For Developers](http://xtk.github.com/wikigfx/contrib.png)
-## [[Architecture]]
-## [[Plugin Development|PluginDevelopment]]
-## [[Installation]]
-## [[Database]]
+### 1. [[Architecture]]
+### 2. [[Plugin Development|PluginDevelopment]]
+### 3. [[Installation]]
+### 4. [[Database]]
 
 
                         
