@@ -27,6 +27,10 @@ The token allows us to perform an action through api.php, without login. For ins
 ## User
 Each time a new user logs into CHRIS, we add him in the database. A database entry allows us to store extra information about the user, such as an email address.
 
-## <table1>_<table2>
+## table1_table2
 A linking table to allow n to n mapping: n elements from table1 can be mapped to 1 element from table2 and vice versa.
 data/patient and data/study in this way because data could in theory be anything (not only a series). but it should be a 1 to N relationship.
+
+# Entity-Relationship diagram
+![entity relationship diagram](https://docs.google.com/drawings/d/1oZSHPeaMnx0g426Xz9r_wkFKP4WFVCsMGvDIsoztYVA/pub?w=960&h=720)
+[Edit figure here](https://docs.google.com/a/babymri.org/drawings/d/1oZSHPeaMnx0g426Xz9r_wkFKP4WFVCsMGvDIsoztYVA/edit)
