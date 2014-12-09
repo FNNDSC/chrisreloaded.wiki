@@ -10,6 +10,15 @@ In this document, we define the different the different type of jobs supported b
 
 ## Job types
 
+### Local
+#### runs on the chris server as chris
+
+### Immediate
+
+### Separated
+
+### Shared
+
 ## Runner
 
 ![](https://docs.google.com/drawings/d/1Uci83M7WacaTsX7HHyoC6wLHypPn7eYpWxGSzt6c8LA/pub?w=960&h=720)
