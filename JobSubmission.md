@@ -74,9 +74,9 @@ in the configuration file (CLUSTER_SHARED_FS = TRUE)
 
 A runner always creates a chris.env and a chris.run file. It can also create a chris.anon if needed.
 
-chris.run and chris.env are created where the specialized runner is expected to run. (/tmp. /SCRATCH/cubic/.., etc.)
+chris.run and chris.env are created where the specialized runner is expected to run. (/tmp/.., /SCRATCH/cubic/.., etc.)
 
-A runner executes/schedules the chris.run in its runtime location.
+A runner knows how to execute/schedule the chris.run.
 
 ![](https://docs.google.com/drawings/d/1Uci83M7WacaTsX7HHyoC6wLHypPn7eYpWxGSzt6c8LA/pub?w=960&h=720)
 [Modify figure here](https://docs.google.com/a/babymri.org/drawings/d/1Uci83M7WacaTsX7HHyoC6wLHypPn7eYpWxGSzt6c8LA/edit)
