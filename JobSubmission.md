@@ -11,6 +11,7 @@ In this document, we define the different the different type of jobs supported b
 ## Job types
 
 ### Local
+***
 #### what
 runs on the chris server as chris
 #### why
@@ -19,6 +20,7 @@ if a plugins needs to access special files or needs special permissions. For ins
 in the configuration file (CHRIS_RUN_AS_CHRIS_LOCAL)
 
 ### Immediate
+***
 #### what
 runs in the chris server as the user
 #### why
@@ -27,6 +29,7 @@ sometimes we want something to be fast and just run. For instance the file brows
 in the plugin (plugin.status = 100)
 
 ### Separated
+***
 #### what
 runs on a remote cluster which has access to shared FS
 #### why
@@ -34,6 +37,7 @@ runs on a remote cluster which has access to shared FS
 in the configuration file (CLUSTER_SHARED_FS = FALSE)
 
 ### Shared
+***
 #### what
 runs on a remote cluster which DOES NOT have access to shared FS
 #### why
