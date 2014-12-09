@@ -11,14 +11,25 @@ In this document, we define the different the different type of jobs supported b
 ## Job types
 
 ### Local
-#### runs on the chris server as chris
+#### what
+runs on the chris server as chris
+#### why
+if a plugins needs to access special files or needs special permissions. For instance chris_push runs as chris because it has to ssh to remote chris instances as chris. Pacs_pull runs as chris because it needs to be able to access the config.inc.php file.
 
 ### Immediate
+#### what
+runs in the chris server as the user
+#### why
+sometimes we want something to be fast and just run. For instance the file browser plugin, it just creates a link. We do not want that to stay in the queue of the scheduler for 30mn.
 
 ### Separated
-
+#### what
+runs on a remote cluster which has access to shared FS
+#### why
 ### Shared
-
+#### what
+runs on a remote cluster which DOES NOT have access to shared FS
+#### why
 ## Runner
 
 ![](https://docs.google.com/drawings/d/1Uci83M7WacaTsX7HHyoC6wLHypPn7eYpWxGSzt6c8LA/pub?w=960&h=720)
