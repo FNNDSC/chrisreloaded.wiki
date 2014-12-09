@@ -18,6 +18,12 @@ runs on the chris server as chris
 if a plugins needs to access special files or needs special permissions. For instance chris_push runs as chris because it has to ssh to remote chris instances as chris. Pacs_pull runs as chris because it needs to be able to access the config.inc.php file.
 #### definition
 in the configuration file (CHRIS_RUN_AS_CHRIS_LOCAL)
+#### specs
+* need to run in LOCAL_TMP directory so chris can change permissions
+* NO need of chrisInput directory
+* curl to update feed status
+* chmod after completion to give feed back to user
+* 2 copy operations
 
 ### Immediate
 ***
