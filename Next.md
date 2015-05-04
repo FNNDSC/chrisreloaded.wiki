@@ -36,6 +36,7 @@ List many considerations for the next version of ChRIS.
 * token expires after N minutes inactive
 * during this time any call to the API with valid username + token combination works.
 
+Make much more sense and much better performance wise (see complains at mgh: >5s to open a dir!). Maybe a solution is to store directory structure in a JSON object.
 
 ## $$$
 
