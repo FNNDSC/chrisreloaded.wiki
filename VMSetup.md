@@ -7,3 +7,10 @@
 4- mysql root user password: mysqlroot
 
 5- postfix: no configuration
+
+6- chris user passwordless sudo setup
+```
+ sudo visudo -f /etc/sudoers
+ #includedir /etc/sudoers.d
+ chris ALL=(ALL) NOPASSWD:ALL
+```
