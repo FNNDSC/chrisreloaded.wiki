@@ -10,7 +10,13 @@
 
 6- chris user passwordless sudo setup
 ```
- sudo visudo -f /etc/sudoers
+ $> sudo visudo -f /etc/sudoers
  #includedir /etc/sudoers.d
  chris ALL=(ALL) NOPASSWD:ALL
+```
+
+7- chris tree setup
+```
+$> mkdir ~/data ~/users ~/log ~/tmp ~/lib ~/lib/pymodules ~/bin ~/src ~/run
+$> chmod 777 ~/data ~/users ~/log ~/tmp ~/lib ~/lib/pymodules ~/bin ~/src ~/run
 ```
