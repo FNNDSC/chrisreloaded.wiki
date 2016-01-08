@@ -20,3 +20,11 @@
 $> mkdir ~/data ~/users ~/log ~/tmp ~/lib ~/lib/pymodules ~/bin ~/src ~/run
 $> chmod 777 ~/data ~/users ~/log ~/tmp ~/lib ~/lib/pymodules ~/bin ~/src ~/run
 ```
+
+8- install nodejs, npm and bower
+```
+$> sudo apt-get install nodejs
+$> sudo apt-get install nodejs-legacy
+$> sudo apt-get install npm
+$> sudo npm -g install bower
+```
