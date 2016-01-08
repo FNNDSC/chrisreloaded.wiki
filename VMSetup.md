@@ -28,3 +28,13 @@ $> sudo apt-get install nodejs-legacy
 $> sudo apt-get install npm
 $> sudo npm -g install bower
 ```
+
+9- install git and prepare chrisreloaded repo
+```
+~> sudo apt-get install git
+~> cd ~/src
+~> git clone https://github.com/FNNDSC/chrisreloaded.git
+~> cd chrisreloaded
+~> bower install
+~> ln -s ../../users users
+```
