@@ -4,3 +4,6 @@
 
 3- software selection: openssh, dns, LAMP, Mail
 
+4- mysql root user password: mysqlroot
+
+5- postfix: no configuration
