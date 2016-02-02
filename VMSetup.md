@@ -42,9 +42,14 @@ $> sudo npm -g install bower
 10- configure database
 ```
 $> sudo apt-get install phpmyadmin
-yes- create initial database
-mysql application password - chrisdatabase
-mysql application phpmyadmin - <leave blank
+select apache
+configure db for phpadmin with dbconfig-common - yes
+mysql application password for phpmyadmin - chrisdatabasephpmyadmin
+password of the database's administrative user - <leave blank << BAD
+mysql database name for phpmyadmin - phpmyadmin
+mysql username for phpmyadmin - phpmyadmin
+name of the database administrative user - root
+password of the database administrative user - mysqlroot
 $> sudo chmod g+r /var/lib/phpmyadmin/blowfish_secret.inc.php
 $> sudo chmod g+r /var/lib/phpmyadmin/config.inc.php
 $> sudo vim /etc/phpmyadmin/apache.conf
