@@ -63,6 +63,8 @@ $> mysqladmin -u root -p create chris
 $> mysql -u root -p chris < ~/src/chrisreloaded/doc/chris.sql
 $> mysql -u root -p -e "GRANT ALL PRIVILEGES ON chris.* TO chris@localhost IDENTIFIED BY 'chris'"
 $> mysql -u root -p -e "GRANT ALL PRIVILEGES ON chris.* TO chris@'%'IDENTIFIED BY 'chris'"
+
+#chris user password: chris (identified by)
 >> SHUTDOWN AND RESTART VM
 ```
 
