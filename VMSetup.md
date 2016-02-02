@@ -96,3 +96,14 @@ $> sudo vim /etc/apache2/sites-available/000-default.conf
 ...
 $> sudo service apache2 restart
 ```
+
+12 - allow drag and drop
+```
+$> sudo vim /etc/php5/apache2/php.ini
+  ...
+    upload_max_filesize = 100M = 104857600 Bytes
+  ...
+    post_max_size = 120M
+  ...
+$> sudo service apache2 restart
+```
