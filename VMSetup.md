@@ -107,3 +107,29 @@ $> sudo vim /etc/php5/apache2/php.ini
   ...
 $> sudo service apache2 restart
 ```
+
+13 - DICOM listener
+```
+$> sudo apt-get install xinetd dcmtk python-numpy python-scipy python-matplotlib
+$> sudo vim /etc/xinetd.d/chrislistener
+service chrislistener
+{
+   socket_type         = stream
+   wait                = no
+   user                = chris
+   group               = chris
+   log_on_success      = HOST DURATION
+   log_on_failure      = HOST
+   server              = /home/chris/src/chrisreloaded/controller/pacs.listener.php
+   disable             = no
+   port                = 10501
+}
+$> sudo vim /etc/services
+ ...
+ # Local services
+ # chris listener
+ chrislistener      10501/tcp   # DICOM - CHRIS listener
+ chrislistener      10501/udp   # DICOM - CHRIS listener
+$> nc localhost 10501
+#(should hang if everything is fine)
+```
