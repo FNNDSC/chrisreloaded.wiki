@@ -54,5 +54,9 @@ $> sudo chmod g+r /var/lib/phpmyadmin/blowfish_secret.inc.php
 $> sudo chmod g+r /var/lib/phpmyadmin/config.inc.php
 $> sudo vim /etc/phpmyadmin/apache.conf
 alias at the beginning of the file - Alias /db /usr/share/phpmyadmin
+$> sudo vim /etc/mysql/mysql.conf
+add at the end of the file -
+[mysqld]
+bind-address = 10.12.12.12 #update with the ip
 >> SHUTDOWN AND RESTART VM
 ```
