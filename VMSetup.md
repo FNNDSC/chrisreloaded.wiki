@@ -76,5 +76,23 @@ $> sudo chown -R /var/lock/apache2
 $> sudo vim /etc/apache2/envvars
 APACHE_RUN_USER=chris
 APACHE_RUN_GROUP=chris
+$> sudo vim /etc/apache2/sites-available/000-default.conf
+...
+  # START OF CHRIS MODIFICATIONS
+  # DocumentRoot /var/www/html
+  DocumentRoot /var/www
+  <Directory />
+    Options FollowSymLinks
+    AllowOverride None
+  </Directory>
+  <Directory /var/www/>
+    Options Indexes FollowSymLinks MultiViews
+    AllowOverride None
+    Order allow,deny
+    allow from all
+  </Directory>
+  # END OF CHRIS MODIFICATIONS
+
+...
 $> sudo service apache2 restart
 ```
