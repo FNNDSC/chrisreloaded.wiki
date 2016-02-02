@@ -58,5 +58,9 @@ $> sudo vim /etc/mysql/mysql.conf
 add at the end of the file -
 [mysqld]
 bind-address = 10.12.12.12 #update with the ip
+$> mysqladmin -u root -p create chris
+$> mysql -u root -p chris < ~/src/chrisreloaded/doc/chris.sql
+$> mysql -u root -p -e "GRANT ALL PRIVILEGES ON chris.* TO chris@localhost IDENTIFIED BY 'chris'"
+$> mysql -u root -p -e "GRANT ALL PRIVILEGES ON chris.* TO chris@'%'IDENTIFIED BY 'chris'"
 >> SHUTDOWN AND RESTART VM
 ```
