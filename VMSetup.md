@@ -38,3 +38,16 @@ $> sudo npm -g install bower
 ~> bower install
 ~> ln -s ../../users users
 ```
+
+10- configure database
+```
+$> sudo apt-get install phpmyadmin
+yes- create initial database
+mysql application password - chrisdatabase
+mysql application phpmyadmin - <leave blank
+$> sudo chmod g+r /var/lib/phpmyadmin/blowfish_secret.inc.php
+$> sudo chmod g+r /var/lib/phpmyadmin/config.inc.php
+$> sudo vim /etc/phpmyadmin/apache.conf
+alias at the beginning of the file - Alias /db /usr/share/phpmyadmin
+>> SHUTDOWN AND RESTART VM
+```
