@@ -71,8 +71,8 @@ $> mysql -u root -p -e "GRANT ALL PRIVILEGES ON chris.* TO chris@'%'IDENTIFIED B
 $> sudo mv /var/www /var/www.orig
 $> sudo ln -s ~/src/chrisreloaded/ /var/www
 $> sudo chown -R chris /var/log/apache2
-$> sudo chown -R chris /var/run/apache2*
-$> sudo chown -R /var/lock/apache2/
+$> sudo chown -R chris /var/run/apache2
+$> sudo chown -R /var/lock/apache2
 $> sudo vim /etc/apache2/envvars
 APACHE_RUN_USER=chris
 APACHE_RUN_GROUP=chris
