@@ -132,4 +132,5 @@ $> sudo vim /etc/services
  chrislistener      10501/udp   # DICOM - CHRIS listener
 $> nc localhost 10501
 #(should hang if everything is fine)
+!!! NOT WORKING BECAUSE CONFIG.INC in CHRIS NOT UPDATED
 ```
