@@ -1,4 +1,5 @@
 1- Virtual Box + Ubuntu server 15.10
+(network: bridged adapter)
 
 2- hostname:chris1, username: chris, password: chris1234
 
