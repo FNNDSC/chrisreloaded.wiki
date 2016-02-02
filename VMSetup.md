@@ -137,5 +137,6 @@ $> nc localhost 10501
 !!! NOT WORKING BECAUSE CONFIG.INC in CHRIS NOT UPDATED
 ```
 
+# create local user
 # create cluster user
 # create cluster VM
