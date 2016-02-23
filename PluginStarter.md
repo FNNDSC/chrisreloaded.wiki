@@ -119,17 +119,17 @@ $> ./YOUR_PLUGIN/YOUR_PLUGIN --xml
 ### Adding parameters
 Plugin support different type of inputs:
 
-Plugin.IMAGE
+* Plugin.IMAGE
 ..will become a dropzone where the user can drop files and folders from a feed's filebrowser.
-Plugin.INTEGER
+* Plugin.INTEGER
 ..-2,-1,0,1,2,3,4,5... will be adjustable through a spinbox in the UI
-Plugin.DOUBLE
+* Plugin.DOUBLE
 ..-0.1,-0.00001,0.0,1.0.. will be adjustable through a spinbox in the UI
-Plugin.BOOLEAN
+* Plugin.BOOLEAN
 ..just TRUE/FALSE and represented by a checkbox
-Plugin.STRING
+* Plugin.STRING
 ..a free text entry field
-Plugin.COMBOBOX
+* Plugin.COMBOBOX
 ..a combobox
 
 Add an input to you plugin:
