@@ -47,6 +47,7 @@ chrisreloaded/
     ...
   ...
 ```
+![](https://cloud.githubusercontent.com/assets/214063/13249006/016a25a4-da22-11e5-992d-f2314bdd3713.png)
 ## Python wrapper
 Plugin must inherit from base class
 Follow structure.
@@ -68,7 +69,6 @@ test passwordless ssh to cluster as cluster user or as user running the feed.
 go in feed directory
 source chris.env and run chris.run (remove log redirection for easier debug)
 passwordless ssh back to chris
-
 
 
 
