@@ -176,6 +176,10 @@ def run(self):
      print self.options.Image
 ```
 
+**It is important to not that self.options.output is the location where the feed will be stored and running from on the file system.**
+
+**You will have to use it many times to specify location of the files your plugin might generate.**
+
 ### Accessing CHRIS configuration
 Some variables from the chris.config.inc.php are sourced through chris.env before running the plugin. You do not have to worry about those.
 For reference: [runner.php](https://github.com/FNNDSC/chrisreloaded/blob/master/controller/runner.php#L59-L74)
