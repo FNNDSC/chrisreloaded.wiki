@@ -126,7 +126,46 @@ PYTHONPATH
 LD_LIBRARY_PATH
 ```
 ### Accessing plugins configuration
+You might want to access scripts or variables common to all scripts. You can find it at **plugins/plugin.conf**.
+```json
+# Configuration file that contains the envionment variables requiered
+# by all chris's plugins. Please, modify this file by appending a new
+# name: value pair any time a new plugin is added to chris that requieres 
+# to read a new environment variable to run properly.
 
+[DEFAULT]
+ENV_CLUSTER_TMP_DIR: /tmp
+ENV_CHRIS_TMP_DIR: /tmp
+ENV_SCRIPT_DIR: /neuro/arch/scripts
+ENV_FREESURFER_SCRIPT: /neuro/arch/scripts/neuro-fs
+ENV_SLICER_DIR: /neuro/arch/Linux64/packages/Slicer4/current
+...
+```
+
+Ask your administator if you want to add a plugin specific variable.
+
+You can directly access those variable in the plugin:
+```python
+plugin.envVars['ENV_CLUSTER_TMP_DIR']
+plugin.envVars['ENV_FREESURFER_SCRIPT']
+```
+
+Your can access it in the run method:
+```python
+  def run(self):
+    print "Hello world"
+    print plugin.envVars['ENV_CLUSTER_TMP_DIR']
+    // do something cool
+```
+
+You can also use it to set default input values in the #entry point.
+```
+if __name__ == "__main__":
+    plugin = YOUR_PLUGIN()
+    ...
+    plugin.add_parameter('Advanced', Plugin.STRING, '--freesurferscript', action='store', dest='FreesurferScript',
+                          default=plugin.envVars['ENV_FREESURFER_SCRIPT'], help='The Freesurfer script')
+```
 Note chris global env variables accessible through chris.env
 plugin conf directly accessible.
 
