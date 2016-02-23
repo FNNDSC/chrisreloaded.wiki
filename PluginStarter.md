@@ -251,9 +251,11 @@ if __name__ == "__main__":
 
 See [filebrowser plugin](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/file_browser/file_browser)
 
-Local plugins:
-Run local
-
+### Run local
+If you plugin has to run locally on the chris server (because some dependencies (libraries or data) are not available frm the cluster), ask you administrator to add it to the "CHRIS_RUN_AS_CHRIS_LOCAL" variable in the config.inc.php.
+```php
+define('CHRIS_RUN_AS_CHRIS_LOCAL', 'pacs_pull,search,pacs_push,chris_push');
+```
 ## Run from command line
 source vars from chris config if any used
 ./mri_convert/mri_convert ....
