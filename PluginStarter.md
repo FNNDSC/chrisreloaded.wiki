@@ -50,13 +50,18 @@ chrisreloaded/
 ![](https://cloud.githubusercontent.com/assets/214063/13249006/016a25a4-da22-11e5-992d-f2314bdd3713.png)
 ## Python wrapper
 Plugin must inherit from base class
+
 Follow structure.
+
 Run + parameters
+
 Note chris global env variables accessible through chris.env
 plugin conf directly accessible.
 
 Input option important
+
 Status 100 important
+
 Run local
 
 ## Run from command line
