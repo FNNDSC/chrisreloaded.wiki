@@ -275,7 +275,7 @@ if __name__ == "__main__":
   plugin.launch()
 ```
 
-See [filebrowser plugin](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/file_browser/file_browser)
+See [File Browser](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/file_browser/file_browser)
 
 ### Run local:
 If you plugin has to run locally on the chris server (because some dependencies (libraries or data) are not available frm the cluster), ask you administrator to add it to the "CHRIS_RUN_AS_CHRIS_LOCAL" variable in the config.inc.php.
