@@ -79,6 +79,8 @@ if __name__ == "__main__":
   plugin = YOUR_PLUGIN()
   plugin.launch()
 ```
+![](https://cloud.githubusercontent.com/assets/214063/13250416/1e5191cc-da2a-11e5-9445-bd93aaf17480.png)
+![](https://cloud.githubusercontent.com/assets/214063/13250447/48e40cf8-da2a-11e5-9752-b12e4f281235.png)
 
 Make sure the plugin is executable by everybody.
 ```
@@ -154,8 +156,9 @@ Your can access it in the run method:
 ```python
   def run(self):
     print "Hello world"
+    print
+    print "access plugin configuration: "
     print plugin.envVars['ENV_CLUSTER_TMP_DIR']
-    // do something cool
 ```
 
 You can also use it to set default input values in the #entry point.
@@ -189,6 +192,5 @@ go in feed directory
 source chris.env and run chris.run (remove log redirection for easier debug)
 
 passwordless ssh back to chris
-
 
 
