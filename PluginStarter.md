@@ -18,7 +18,7 @@ chrisreloaded/
 ```
 
 ### Naming convention
-The name of the plugin executable must math the name of the plugin directory.
+The name of the plugin executable must match the name of the plugin directory.
 ```
 chrisreloaded/
   controller/...
