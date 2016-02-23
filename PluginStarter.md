@@ -81,14 +81,15 @@ if __name__ == "__main__":
 ```
 
 Make sure the plugin is executable by everybody.
-
-**YOUR_PLUGIN/ $>** chmod 755 YOUR_PLUGIN
-
+```
+$> chmod 755 YOUR_PLUGIN
+$> chmod 755 YOUR_PLUGIN/YOUR_PLUGIN
+```
 
 Test your plugin by generating its XML representation.
-
-**$>** ./YOUR_PLUGIN/YOUR_PLUGIN --xml
 ```xml
+$> ./YOUR_PLUGIN/YOUR_PLUGIN --xml
+
 <?xml version="1.0" encoding="utf-8"?>
 <executable  memory="512">
 <category>MY_COOL_PLUGINS</category>
