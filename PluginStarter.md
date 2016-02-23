@@ -238,7 +238,18 @@ If a parameter name contains advanced, it will be collapsed by default:
 ![](https://cloud.githubusercontent.com/assets/214063/13253887/c1c46c44-da3e-11e5-8f5d-e5978a4255fe.png)
 Input option:
 
-Status 100:
+### Status 100:
+If you set status of a plugin to 100, it will run immediately as chris on the server. No curl, no cluster.
+```python
+if __name__ == "__main__":
+  plugin = YOUR_PLUGIN()
+  ...
+
+  plugin.status = 100
+  plugin.launch()
+```
+
+See [filebrowser plugin](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/file_browser/file_browser)
 
 Local plugins:
 Run local
