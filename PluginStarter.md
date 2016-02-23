@@ -50,9 +50,34 @@ chrisreloaded/
 ![](https://cloud.githubusercontent.com/assets/214063/13249006/016a25a4-da22-11e5-992d-f2314bdd3713.png)
 ## Python wrapper
 Plugin must inherit from base class
+```python
+# import the plugin.py superclass
+import os, sys
+sys.path.append(os.path.join(os.path.dirname(__file__), '../'))
+from plugin import Plugin
+```
 
-Follow structure.
+Create. It **MUST** contain at least the following global vars and a run method:
+```python
+ class YOUR_PLUGIN(Plugin):
+  Plugin.AUTHORS = 'FNNDSC Dev Team (dev@babyMRI.org)'
+  Plugin.TITLE = 'Tractography'
+  Plugin.CATEGORY = 'Diffusion'
+  Plugin.DESCRIPTION = '''
+    I do this and that.
+  '''
+  Plugin.DOCUMENTATION = 'https://github.com/FNNDSC/chrisreloaded/wiki/Plugin-tractography'
+  Plugin.LICENSE = 'Opensource (MIT)'
+  Plugin.VERSION = '0.1'
 
+  def run(self):
+    print "Hello world"
+
+# ENTRY POINT
+if __name__ == "__main__"
+  plugin = YOUR_PLUGIN()
+  plugin.launch()
+```
 Run + parameters
 
 Note chris global env variables accessible through chris.env
