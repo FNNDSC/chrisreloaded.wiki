@@ -88,7 +88,30 @@ Make sure the plugin is executable by everybody.
 Test your plugin by generating its XML representation.
 
 **$>** ./YOUR_PLUGIN/YOUR_PLUGIN --xml
-
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<executable  memory="512">
+<category>MY_COOL_PLUGINS</category>
+<title>YOUR_PLUGIN</title>
+<description>
+    I do this and that.
+  </description>
+<version>0.1</version>
+<documentation-url>https://github.com/FNNDSC/chrisreloaded/wiki/...</documentation-url>
+<license>Opensource (MIT)</license>
+<contributor>FNNDSC Dev Team (dev@babyMRI.org)</contributor>
+<version>0.1</version>
+<parameters hidden="true">
+<label>Output Parameters</label>
+<directory>
+<channel>output</channel>
+<longflag>output</longflag>
+<label>The output folder</label>
+<description>The output folder</description>
+</directory>
+</parameters>
+</executable>
+```
 Run + parameters
 
 Note chris global env variables accessible through chris.env
