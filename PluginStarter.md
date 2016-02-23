@@ -271,9 +271,13 @@ If you plugin has to run locally on the chris server (because some dependencies 
 define('CHRIS_RUN_AS_CHRIS_LOCAL', 'pacs_pull,search,pacs_push,chris_push');
 ```
 ## Run from command line
-source vars from chris config if any used
-./mri_convert/mri_convert ....
+To run a plugin from command line, just run the script with the desired parameters. **Do not forget to provide a "output" directory.**
+```bash
+$> ./YOUR_PLUGIN --image /tmp/1_29_2016_11_17_48-19219 --integer 10 --integerAdvanced 10 --double 2 --string hello --combobox OPTION1 --clustertmp /tmp --output /tmp/test
+```
+You have to make sure all the enviroment variables you script might need are available in the shell.
 
+A good practice is to run it in **ChRIS** first then look at the **_chrisRun_/chris.run** file to see how **ChRIS** runs it.
 ## Debugging
 ./mri_convert/mri_convert --xml should return a well formatted XML file.
 
