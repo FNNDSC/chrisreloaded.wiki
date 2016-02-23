@@ -228,7 +228,7 @@ if __name__ == "__main__":
                           default=plugin.envVars['ENV_FREESURFER_SCRIPT'], help='The Freesurfer script')
 ```
 ### Important notes
-#### Images are input
+#### Copy input images
 In general, it is better to have the input data (images) to be copied (rather than linked) to the feed directory.
 To enable that, list the inputs to be copied in the python script:
 ```python
