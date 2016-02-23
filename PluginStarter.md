@@ -291,15 +291,22 @@ You have to make sure all the enviroment variables you script might need are ava
 
 A good practice is to run it in **ChRIS** first then look at the **_chrisRun_/chris.run** file to see how **ChRIS** runs it.
 ## Debugging
-./mri_convert/mri_convert --xml should return a well formatted XML file.
+### Try to generate XML on the chris server
+```bash
+./YOUR_PLUGIN/YOUR_PLUGIN --xml should return a well formatted XML file.
+```
+### Test passwordless connection
+Passwordless ssh to cluster as cluster user or as user running the feed is **required** by ChRIS.
 
-test passwordless ssh to cluster as cluster user or as user running the feed.
+Passwordless ssh from cluster to ChRIS server is also required.
 
-go in feed directory
-
-source chris.env and run chris.run (remove log redirection for easier debug)
-
-passwordless ssh back to chris
+### Run scripts by hand
+In the feed directory (on cluster or on ChRIS server, depending whether the plugin is local or not):
+```
+$> source chris.env
+$> bash chris.run
+(remove log redirection for easier debug)
+```
 
 ## Test script
 ```python
