@@ -176,7 +176,7 @@ def run(self):
      print self.options.Image
 ```
 ### Output desitnation
-**It is important to not that self.options.output is the location where the feed will be stored and running from on the file system.**
+**It is important to not that self.options.output is the location where the feed will be running from on the file system.**
 
 **You will have to use it many times to specify location of the files your plugin might generate.**
 ```python
@@ -348,6 +348,11 @@ class YOUR_PLUGIN(Plugin):
     print
     print "access plugin configuration: "
     print plugin.envVars['ENV_CLUSTER_TMP_DIR']
+
+    # create a dmmy file
+    f = open('%s/hello.log' % self.options.output, 'w')
+    f.write("Some dummy content")
+    f.close()
 
 # ENTRY POINT
 if __name__ == "__main__":
