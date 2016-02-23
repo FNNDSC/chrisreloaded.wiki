@@ -51,13 +51,14 @@ chrisreloaded/
 ## Python wrapper
 Plugin must inherit from base class
 ```python
+#!/usr/bin/env python
 # import the plugin.py superclass
 import os, sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '../'))
 from plugin import Plugin
 ```
 
-Create. It **MUST** contain at least the following global vars and a run method:
+It **MUST** contain at least the following global vars and a run method:
 ```python
  class YOUR_PLUGIN(Plugin):
   Plugin.AUTHORS = 'FNNDSC Dev Team (dev@babyMRI.org)'
@@ -74,10 +75,20 @@ Create. It **MUST** contain at least the following global vars and a run method:
     print "Hello world"
 
 # ENTRY POINT
-if __name__ == "__main__"
+if __name__ == "__main__":
   plugin = YOUR_PLUGIN()
   plugin.launch()
 ```
+
+Make sure the plugin is executable by everybody.
+
+**YOUR_PLUGIN/ $>** chmod 755 YOUR_PLUGIN
+
+
+Test your plugin by generating its XML representation.
+
+**$>** ./YOUR_PLUGIN/YOUR_PLUGIN --xml
+
 Run + parameters
 
 Note chris global env variables accessible through chris.env
