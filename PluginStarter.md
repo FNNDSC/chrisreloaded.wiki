@@ -228,7 +228,21 @@ if __name__ == "__main__":
                           default=plugin.envVars['ENV_FREESURFER_SCRIPT'], help='The Freesurfer script')
 ```
 ### Important notes
-
+#### Images are input
+In general, it is better to have the input data (images) to be copied (rather than linked) to the feed directory.
+To enable that, list the inputs to be copied in the python script:
+```python
+# ENTRY POINT
+if __name__ == "__main__":
+   plugin = YOUR_PLUGIN()
+   # list inputs to be copied
+   plugin.inputs = "--image,--anotherimage"
+   # different options
+   plugin.add_parameter('IMAGE', Plugin.IMAGE, '--image', action='store', dest='Image', help='Image input')
+   plugin.add_parameter('IMAGE', Plugin.IMAGE, '--anotherimage', action='store', dest='AnotherImage', help='Another Image input')
+  ...
+```
+See [MRI Convert](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/mri_convert/mri_convert)
 #### Advanced parameters:
 If a parameter name contains advanced, it will be collapsed by default:
 ```python
@@ -238,7 +252,7 @@ If a parameter name contains advanced, it will be collapsed by default:
 ![](https://cloud.githubusercontent.com/assets/214063/13253887/c1c46c44-da3e-11e5-8f5d-e5978a4255fe.png)
 Input option:
 
-### Status 100:
+#### Status 100:
 If you set status of a plugin to 100, it will run immediately as chris on the server. No curl, no cluster.
 ```python
 if __name__ == "__main__":
@@ -251,7 +265,7 @@ if __name__ == "__main__":
 
 See [filebrowser plugin](https://github.com/FNNDSC/chrisreloaded/blob/master/plugins/file_browser/file_browser)
 
-### Run local
+### Run local:
 If you plugin has to run locally on the chris server (because some dependencies (libraries or data) are not available frm the cluster), ask you administrator to add it to the "CHRIS_RUN_AS_CHRIS_LOCAL" variable in the config.inc.php.
 ```php
 define('CHRIS_RUN_AS_CHRIS_LOCAL', 'pacs_pull,search,pacs_push,chris_push');
