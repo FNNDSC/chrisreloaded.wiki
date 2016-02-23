@@ -135,9 +135,13 @@ source vars from chris config if any used
 
 ## Debugging
 ./mri_convert/mri_convert --xml should return a well formatted XML file.
+
 test passwordless ssh to cluster as cluster user or as user running the feed.
+
 go in feed directory
+
 source chris.env and run chris.run (remove log redirection for easier debug)
+
 passwordless ssh back to chris
 
 
