@@ -61,12 +61,12 @@ Create. It **MUST** contain at least the following global vars and a run method:
 ```python
  class YOUR_PLUGIN(Plugin):
   Plugin.AUTHORS = 'FNNDSC Dev Team (dev@babyMRI.org)'
-  Plugin.TITLE = 'Tractography'
-  Plugin.CATEGORY = 'Diffusion'
+  Plugin.TITLE = 'YOUR_PLUGIN'
+  Plugin.CATEGORY = 'MY_COOL_PLUGINS'
   Plugin.DESCRIPTION = '''
     I do this and that.
   '''
-  Plugin.DOCUMENTATION = 'https://github.com/FNNDSC/chrisreloaded/wiki/Plugin-tractography'
+  Plugin.DOCUMENTATION = 'https://github.com/FNNDSC/chrisreloaded/wiki/...'
   Plugin.LICENSE = 'Opensource (MIT)'
   Plugin.VERSION = '0.1'
 
