@@ -186,7 +186,7 @@ PYTHONPATH
 LD_LIBRARY_PATH
 ```
 ### Accessing plugins configuration
-You might want to access scripts or variables common to all scripts. The common variables are stored at **plugins/plugin.conf**.
+You might want to access scripts or variables common to all plugins. The common configuration variables are stored at **plugins/plugin.conf**.
 ```json
 # Configuration file that contains the envionment variables requiered
 # by all chris's plugins. Please, modify this file by appending a new
@@ -202,7 +202,7 @@ ENV_SLICER_DIR: /neuro/arch/Linux64/packages/Slicer4/current
 ...
 ```
 
-Ask your administator if you want to add a plugin specific variable.
+Ask your administrator if you want to add a plugin specific variable.
 
 You can directly access those variable in the plugin:
 ```python
@@ -228,10 +228,14 @@ if __name__ == "__main__":
                           default=plugin.envVars['ENV_FREESURFER_SCRIPT'], help='The Freesurfer script')
 ```
 ### Important notes
-Input option important
 
-Status 100 important
+Advanced parameters:
 
+Input option:
+
+Status 100:
+
+Local plugins:
 Run local
 
 ## Run from command line
