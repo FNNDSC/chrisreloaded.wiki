@@ -117,6 +117,64 @@ $> ./YOUR_PLUGIN/YOUR_PLUGIN --xml
 ```
 
 ### Adding parameters
+Plugin support different type of inputs:
+
+Plugin.IMAGE
+..will become a dropzone where the user can drop files and folders from a feed's filebrowser.
+Plugin.INTEGER
+..-2,-1,0,1,2,3,4,5... will be adjustable through a spinbox in the UI
+Plugin.DOUBLE
+..-0.1,-0.00001,0.0,1.0.. will be adjustable through a spinbox in the UI
+Plugin.BOOLEAN
+..just TRUE/FALSE and represented by a checkbox
+Plugin.STRING
+..a free text entry field
+Plugin.COMBOBOX
+..a combobox
+
+Add an input to you plugin:
+```python
+# ENTRY POINT
+if __name__ == "__main__":
+   plugin = YOUR_PLUGIN()
+   # different options
+   plugin.add_parameter('IMAGE', Plugin.IMAGE, '--image', action='store', dest='Image', help='Image input')
+   plugin.add_parameter('INTEGER', Plugin.INTEGER, '--integer', default=10, action='store', dest='Integer', help='Integer input')
+   plugin.add_parameter('DOUBLE', Plugin.DOUBLE, '--double', default=2.02, action='store', dest='Double', help='Double input')
+   plugin.add_parameter('BOOLEAN', Plugin.BOOLEAN, '--boolean', default=False, action='store_true', dest='Boolean', help='Boolean input')
+   plugin.add_parameter('STRING', Plugin.STRING, '--string', default='hello', action='store', dest='String', help='String input')
+   plugin.add_parameter('COMBOBOX', Plugin.COMBOBOX, '--combobox', values=['OPTION1', 'OPTION2'], default='OPTION1', action='store', dest='Combo    Box', help='ComboBox input')
+  ...
+```
+
+Generates the following interface:
+![](https://cloud.githubusercontent.com/assets/214063/13253677/72286790-da3d-11e5-94c7-97ba1d0f888c.png)
+
+Access value from the run method:
+```python
+def run(self):
+     print "Hello world"
+     print "image: "
+     print self.options.Image
+     print
+     print "integer: "
+     print self.options.Integer
+     print
+     print "double: "
+     print self.options.Double
+     print
+     print "boolean: "
+     print self.options.Boolean
+     print
+     print "string: "
+     print self.options.String
+     print
+     print "combobox: "
+     print self.options.ComboBox
+     print
+     print "image: "
+     print self.options.Image
+```
 
 ### Accessing CHRIS configuration
 Some variables from the chris.config.inc.php are sourced through chris.env before running the plugin. You do not have to worry about those.
@@ -128,7 +186,7 @@ PYTHONPATH
 LD_LIBRARY_PATH
 ```
 ### Accessing plugins configuration
-You might want to access scripts or variables common to all scripts. You can find it at **plugins/plugin.conf**.
+You might want to access scripts or variables common to all scripts. The common variables are stored at **plugins/plugin.conf**.
 ```json
 # Configuration file that contains the envionment variables requiered
 # by all chris's plugins. Please, modify this file by appending a new
@@ -190,5 +248,4 @@ go in feed directory
 source chris.env and run chris.run (remove log redirection for easier debug)
 
 passwordless ssh back to chris
-
 
