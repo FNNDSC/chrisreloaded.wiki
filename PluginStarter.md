@@ -4,7 +4,11 @@ Know all what you need to get started with ChRIS plugins. More details @ plugin 
 
 ## Directory structure
 ### Location
-Plugins all must be located in chrisreoaded/plugins/
+All plugins must be located in chrisreoaded/plugins/
+```
+***[nicolas.rannou@chris:x86_64-Linux]...eloaded/plugins$>ls***
+file_browser mail mri_convert note pacs_push search viewer med2image  mri_deface   pacs_pull recon_all tractography  zip ...
+```
 
 ### Naming convention
 Plugin directory name must match its executable:
