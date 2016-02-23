@@ -4,19 +4,49 @@ Know all what you need to get started with ChRIS plugins. More details @ plugin 
 
 ## Directory structure
 ### Location
-All plugins must be located in chrisreoaded/plugins/
+All plugins must be located in the **plugins** directory.
 ```
-***[nicolas.rannou@chris:x86_64-Linux]...eloaded/plugins$>ls***
-file_browser mail mri_convert note pacs_push search viewer med2image  mri_deface   pacs_pull recon_all tractography  zip ...
+chrisreloaded/
+  controller/...
+  model/...
+  plugins/
+    mri_convert/
+    tractography/
+    YOUR_PLUGIN/  <==== Your plugins goes HERE
+    ...
+  ...
 ```
 
 ### Naming convention
-Plugin directory name must match its executable:
-mri_convert/mri_convert
-
+The name of the plugin executable must math the name of the plugin directory.
+```
+chrisreloaded/
+  controller/...
+  model/...
+  plugins/
+    mri_convert/
+    tractography/
+    YOUR_PLUGIN/   <==== Plugin directory
+      YOUR_PLUGIN  <==== Plugin executable with SAME name
+    ...
+  ...
+```
 ### Icons
 Plugin directory must also contain a feed.png file and a plugin.png file to be displayed in chris.
-
+```
+chrisreloaded/
+  controller/...
+  model/...
+  plugins/
+    mri_convert/
+    tractography/
+    YOUR_PLUGIN/   <==== Plugin directory
+      YOUR_PLUGIN  <==== Plugin executable with SAME name
+      feed.png
+      plugin.png
+    ...
+  ...
+```
 ## Python wrapper
 Plugin must inherit from base class
 Follow structure.
