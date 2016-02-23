@@ -169,8 +169,6 @@ if __name__ == "__main__":
     plugin.add_parameter('Advanced', Plugin.STRING, '--freesurferscript', action='store', dest='FreesurferScript',
                           default=plugin.envVars['ENV_FREESURFER_SCRIPT'], help='The Freesurfer script')
 ```
-
-
 ### Important notes
 Input option important
 
