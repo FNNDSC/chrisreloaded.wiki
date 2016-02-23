@@ -113,7 +113,12 @@ $> ./YOUR_PLUGIN/YOUR_PLUGIN --xml
 </parameters>
 </executable>
 ```
-Run + parameters
+
+### Adding parameters
+
+### Accessing CHRIS configuration
+
+### Accessing plugins configuration
 
 Note chris global env variables accessible through chris.env
 plugin conf directly accessible.
