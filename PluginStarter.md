@@ -117,7 +117,14 @@ $> ./YOUR_PLUGIN/YOUR_PLUGIN --xml
 ### Adding parameters
 
 ### Accessing CHRIS configuration
-
+Some variables from the chris.config.inc.php are sourced through chris.env before running the plugin. You do not have to worry about those.
+For reference: [runner.php](https://github.com/FNNDSC/chrisreloaded/blob/master/controller/runner.php#L59-L74)
+```
+ENV_CHRISRUN_DIR
+ENV_CLUSTERTYPE
+PYTHONPATH
+LD_LIBRARY_PATH
+```
 ### Accessing plugins configuration
 
 Note chris global env variables accessible through chris.env
