@@ -229,8 +229,13 @@ if __name__ == "__main__":
 ```
 ### Important notes
 
-Advanced parameters:
-
+#### Advanced parameters:
+If a parameter name contains advanced, it will be collapsed by default:
+```python
+  plugin.add_parameter('INTEGER', Plugin.INTEGER, '--integer', default=10, action='store', dest='Integer', help='Integer input')
+  plugin.add_parameter('INTEGER (Advanced)', Plugin.INTEGER, '--integerAdvanced', default=10, action='store', dest='IntegerAdvanced', help='Integer Advanced input')
+```
+![](https://cloud.githubusercontent.com/assets/214063/13253887/c1c46c44-da3e-11e5-8f5d-e5978a4255fe.png)
 Input option:
 
 Status 100:
@@ -252,4 +257,3 @@ go in feed directory
 source chris.env and run chris.run (remove log redirection for easier debug)
 
 passwordless ssh back to chris
-
