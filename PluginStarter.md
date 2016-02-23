@@ -166,9 +166,9 @@ if __name__ == "__main__":
     plugin.add_parameter('Advanced', Plugin.STRING, '--freesurferscript', action='store', dest='FreesurferScript',
                           default=plugin.envVars['ENV_FREESURFER_SCRIPT'], help='The Freesurfer script')
 ```
-Note chris global env variables accessible through chris.env
-plugin conf directly accessible.
 
+
+### Important notes
 Input option important
 
 Status 100 important
