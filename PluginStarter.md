@@ -1,6 +1,6 @@
 Plugin Starter
 
-Know all what you need to get started with ChRIS plugins. More details @ plugin CLI.
+Know all what you need to get started with ChRIS plugins. More details @ [plugin CLI](https://github.com/FNNDSC/chrisreloaded/wiki/PluginCLI).
 
 ## Directory structure
 ### Location
