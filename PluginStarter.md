@@ -284,3 +284,68 @@ go in feed directory
 source chris.env and run chris.run (remove log redirection for easier debug)
 
 passwordless ssh back to chris
+
+## Test script
+```python
+#!/usr/bin/env python
+# import the plugin.py superclass
+import os, sys
+sys.path.append(os.path.join(os.path.dirname(__file__), '../'))
+from plugin import Plugin
+
+class YOUR_PLUGIN(Plugin):
+  Plugin.AUTHORS = 'FNNDSC Dev Team (dev@babyMRI.org)'
+  Plugin.TITLE = 'YOUR_PLUGIN'
+  Plugin.CATEGORY = 'MY_COOL_PLUGINS'
+  Plugin.DESCRIPTION = '''
+    I do this and that.
+  '''
+  Plugin.DOCUMENTATION = 'https://github.com/FNNDSC/chrisreloaded/wiki/...'
+  Plugin.LICENSE = 'Opensource (MIT)'
+  Plugin.VERSION = '0.1'
+
+  def run(self):
+    print "Hello world"
+    print "image: "
+    print self.options.Image
+    print
+    print "integer: "
+    print self.options.Integer
+    print
+    print "double: "
+    print self.options.Double
+    print
+    print "boolean: "
+    print self.options.Boolean
+    print
+    print "string: "
+    print self.options.String
+    print
+    print "combobox: "
+    print self.options.ComboBox
+    print
+    print "image: "
+    print self.options.Image
+    print
+    print "access option"
+    print self.options.ClusterTmp
+    print
+    print "access plugin configuration: "
+    print plugin.envVars['ENV_CLUSTER_TMP_DIR']
+
+# ENTRY POINT
+if __name__ == "__main__":
+  plugin = YOUR_PLUGIN()
+  plugin.inputs = "--image"
+  # different options
+  plugin.add_parameter('IMAGE', Plugin.IMAGE, '--image', action='store', dest='Image', help='Image input')
+  plugin.add_parameter('INTEGER', Plugin.INTEGER, '--integer', default=10, action='store', dest='Integer', help='Integer input')
+  plugin.add_parameter('INTEGER (Advanced)', Plugin.INTEGER, '--integerAdvanced', default=10, action='store', dest='IntegerAdvanced', help='Integer Advanced input')
+  plugin.add_parameter('DOUBLE', Plugin.DOUBLE, '--double', default=2.02, action='store', dest='Double', help='Double input')
+  plugin.add_parameter('BOOLEAN', Plugin.BOOLEAN, '--boolean', default=False, action='store_true', dest='Boolean', help='Boolean input')
+  plugin.add_parameter('STRING', Plugin.STRING, '--string', default='hello', action='store', dest='String', help='String input')
+  plugin.add_parameter('COMBOBOX', Plugin.COMBOBOX, '--combobox', values=['OPTION1', 'OPTION2'], default='OPTION1', action='store', dest='ComboBox', help='ComboBox input')
+  
+  plugin.add_parameter('CLUSTER_TMP', Plugin.STRING, '--clustertmp', action='store', dest='ClusterTmp',default=plugin.envVars['ENV_CLUSTER_TMP_DIR'], help='Cluster tmp dir')
+  plugin.launch()
+```
