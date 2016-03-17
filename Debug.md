@@ -2,20 +2,23 @@
 
 ### ​Fatal error: Allowed memory size of 134217728 bytes exhausted
 
-#### Symptom
+#### See it
 When a user logs in, the following error appears in its browser:
 ```
 Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 64 bytes) in /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php on line 220
 ```
 
-#### Track it down
+#### Track it
 
-1. Check with him when was the last time he could log into ChRIS successfully - the issue probably appeared this day. Something probably went wrong with the last feed he created.
+**1- Check with him when was the last time he could log into ChRIS successfully**
+
+The issue probably appeared this day. Something probably went wrong with the last feed he created.
 ```
 Masahito Nangaku reported the bug on Wed. March 16 2016.
 ```
 
-2. Log into MySQL and use the chris database
+**2- Log into MySQL and use the chris database**
+
 ```
 chris@chris:~ $>mysql -u chris
 Welcome to the MySQL monitor.  Commands end with ; or \g.
@@ -37,7 +40,8 @@ You can turn off this feature to get a quicker startup with -A
 Database changed
 ```
 
-3. Find the user ID: 20047
+**3- Find the user ID: 20047**
+
 ```
 mysql> SELECT * FROM user WHERE user.username="masahito.nangaku";
 +-------+------------------+----------+----------------------------------------+
@@ -48,7 +52,8 @@ mysql> SELECT * FROM user WHERE user.username="masahito.nangaku";
 1 row in set (0.00 sec)
 ```
 
-4. Check feeds created by the user
+**4- Check feeds created by the user**
+
 ```
 mysql> SELECT * FROM feed WHERE feed.user_id=20047;
 +-------+---------+------------------------+--------------+-------------------+----------+--------+----------+---------+
@@ -65,10 +70,12 @@ mysql> SELECT * FROM feed WHERE feed.user_id=20047;
 162 rows in set (0.02 sec)
 ```
 
-5. Check the last created feed: 21203
-A recon all was created on March 14th 2016.
+**5- Check the last created feed: 21203**
 
-6. Check its meta information
+A recon all was created on March 14th 2016. It matches the timeline of the last successful login.
+
+**6- Check its meta information**
+
 There appear to be a lot of noise that should be there.
 ```
 mysql> SELECT * FROM meta WHERE meta.target_id=21203;
@@ -117,7 +124,8 @@ mysql> SELECT * FROM meta WHERE meta.target_id=21203;
 20 rows in set (0.04 sec)
 ```
 
-7. Check previous feed meta as a comparaison
+**7- Check previous feed meta as a comparaison**
+
 Much cleaner!
 ```
 mysql> SELECT * FROM meta WHERE meta.target_id=21202;
@@ -129,3 +137,20 @@ mysql> SELECT * FROM meta WHERE meta.target_id=21202;
 +-------+---------+-------+-------+-------+-----------+-------------+
 2 rows in set (0.04 sec)
 ```
+
+#### Fix it
+
+Remove the noise from the feed meta table. In this particular case, all entries that ID<10000 seems corrupted.
+```
+mysql> DELETE FROM meta WHERE meta.target_id=21203 AND meta.id<10000;
+mysql> SELECT * FROM meta WHERE meta.target_id=21203;
++-------+---------+-------+-------+-------+-----------+-------------+
+| id    | name    | value | type  | class | target_id | target_type |
++-------+---------+-------+-------+-------+-----------+-------------+
+| 66292 | root_id | 21203 | extra |       |     21203 | feed        |
+| 66293 | pid     | -1    |       |       |     21203 | feed        |
++-------+---------+-------+-------+-------+-----------+-------------+
+2 rows in set (0.04 sec)
+```
+
+TADAM! You fixed the databse!
