@@ -34,7 +34,6 @@ You can turn off this feature to get a quicker startup with -A
 
 Database changed
 ```
-
 3. Find the user ID: 20047
 ```
 mysql> SELECT * FROM user WHERE user.username="masahito.nangaku";
@@ -45,7 +44,6 @@ mysql> SELECT * FROM user WHERE user.username="masahito.nangaku";
 +-------+------------------+----------+----------------------------------------+
 1 row in set (0.00 sec)
 ```
-
 4. Check feeds created by the user
 ```
 mysql> SELECT * FROM feed WHERE feed.user_id=20047;
