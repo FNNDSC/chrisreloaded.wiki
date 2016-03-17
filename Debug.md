@@ -1,4 +1,4 @@
-# List bugs and how we fixed them
+# Bugs and Fixes
 
 ### ​Fatal error: Allowed memory size of 134217728 bytes exhausted
 
