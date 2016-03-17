@@ -2,6 +2,8 @@
 
 ### ​Fatal error: Allowed memory size of 134217728 bytes exhausted
 
+This issue typically means that something funky is going on in the database. You will have to dig through the database and the feeds to track it down.
+
 #### See it
 When a user logs in, the following error appears in its browser:
 ```
