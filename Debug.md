@@ -1,4 +1,5 @@
 # Bugs and Fixes
+* [fatal error allowed memory size of 134217728 bytes exhausted](#fatal-error-allowed-memory-size-of-134217728-bytes-exhausted)
 
 ### ​Fatal error: Allowed memory size of 134217728 bytes exhausted
 
