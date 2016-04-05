@@ -4,7 +4,7 @@
 
 ### Warning mysqli Too many connections in
 
-This issue typically means that something wrong is going on with mysql.
+This issue typically means that something wrong is going on with mysql. Too many connections or mysql has reached it maximum allowed cache size.
 
 #### See it
 When a user logs in, the following error appears in its browser:
@@ -22,14 +22,9 @@ Stack trace:
 
 #### Track it
 
-In  the error message, note the first line:
-```
-(08004/1040):Too many connections
-```
+I could be related to large pacs_pull because each incoming files connects several times to the database, overloading the database traffic.
 
-It means we only allow 1040 concurrent connections to the db but that there are currently 08004 attemps. I could be related to large pacs_pull because each incoming files connects serveral times to the database to populate it and to know where the file should be sitting on the file system.
-
-It could also be related to the maximum cache size allowed for mysqli in the php configuration.
+It could also be related to the maximum cache size allowed for mysql.
 
 #### Fix it
 
