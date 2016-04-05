@@ -22,6 +22,22 @@ Stack trace:
 
 #### Track it
 
+In  the error message, note the first line:
+```
+(08004/1040):Too many connections
+```
+
+It means we only allow 1040 concurrent connections to the db but that there are currently 08004 attemps. I could be related to large pacs_pull because each incoming files connects serveral times to the database to populate it and to know where the file should be sitting on the file system.
+
+It could also be related to the maximum cache size allowed for mysqli in the php configuration.
+
+#### Fix it
+
+Restart the mysql service.
+```
+toor@chris:~ $>sudo service mysqld restart
+```
+
 ### ​Fatal error: Allowed memory size of 134217728 bytes exhausted
 
 This issue typically means that something funky is going on in the database. You will have to dig through the database and the problematic feed.
@@ -177,4 +193,4 @@ mysql> SELECT * FROM meta WHERE meta.target_id=21203;
 2 rows in set (0.04 sec)
 ```
 
-TADAM! You fixed the databse!
+TADAM! You fixed the database!
