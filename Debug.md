@@ -9,7 +9,15 @@ This issue typically means that something wrong is going on with mysql.
 #### See it
 When a user logs in, the following error appears in its browser:
 ```
-Warning: mysqli::mysqli(): (08004/1040): Too many connections in /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php on line 68 Fatal error: Uncaught exception 'Exception' with message 'Failed to connect to database: Too many connections' in /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php:72 Stack trace: #0 /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php(92): DB->__construct() #1 /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/mapper.class.php(350): DB::getInstance() #2 /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/user.controller.php(130): Mapper->get() #3 
+Warning: mysqli::mysqli(): (08004/1040):
+Too many connections in /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php on line 68
+Fatal error: Uncaught exception
+'Exception' with message 'Failed to connect to database: Too many connections' in /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php:72
+Stack trace:
+#0 /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/db.class.php(92): DB->__construct()
+#1 /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/mapper.class.php(350): DB::getInstance()
+#2 /net/tautona/neuro/labs/grantlab/users/chris/src/chrisreloaded/controller/user.controller.php(130): Mapper->get(
+#3 ... 
 ```
 
 #### Track it
