@@ -47,6 +47,7 @@ We reset the `status` to 0 to force a new data retrieve on the next pacs_pull.
 mysql> UPDATE data SET status=0 WHERE id = 24968;
 Query OK, 1 row affected (0.01 sec)
 Rows matched: 1  Changed: 1  Warnings: 0
+// mysql> UPDATE data SET status=0 WHERE id>=24088 and id<=24099;
 ```
 
 ### Warning mysqli Too many connections in
