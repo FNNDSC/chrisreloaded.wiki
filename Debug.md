@@ -1,6 +1,53 @@
 # Bugs and Fixes
+* [ERROR: Directory does not exist: /neuro/users/chris/data/xxxx-1197/xxxx-24968](#error-directory-pacs-pull)
 * [Warning: mysqli::mysqli(): (08004/1040): Too many connections in](#warning-mysqli-too-many-connections-in)
 * [fatal error allowed memory size of 134217728 bytes exhausted](#fatal-error-allowed-memory-size-of-134217728-bytes-exhausted)
+
+### Error directory pacs pull
+
+This issue means that the pacs_pull fails to create a link from the **feed/mrn/study/series** to the **data/mrn/study/series**.
+
+It generally happens because that the data is not there, even though chris expect it to be. It can be due to previous bugs in the pacs_pull plugin or in the dicom_listener.
+
+#### See it
+
+After a pacs_pull, the directory that should contain the data is empty. In addition, the last line of `process.log` returns an error:
+```
+ERROR: Directory does not exist: /neuro/users/chris/data/xxxx-1197/xxxx-24968
+```
+
+#### Track it
+
+Check on the file system if the directory that should contain the data exists:
+```
+chris@chris$> cd /neuro/users/chris/data/xxxx-1197/xxxx-24968
+-bash: cd: /neuro/users/chris/data/xxxx-1197/xxxx-24968: No such file or directory
+```
+
+Check in the database if chris expects the data to be there:
+```
+chris@chris:~ $>mysql -u chris
+...
+mysql> USE chris;
+mysql> SELECT * FROM data WHERE data.id = 1197;
++-------+------------------------------------------------------------+--------------------------+--------------------------+---------------------+----------+--------+-----------+
+| id    | uid                                                        | description              | name                     | time                | nb_files | status | plugin    |
++-------+------------------------------------------------------------+--------------------------+--------------------------+---------------------+----------+--------+-----------+
+| 1197 | 1.3.12.2.1107.5.2.32.35235.2014072812330958663890913.0.0.0 | Sag_T1_MPRAGE__no_angle_ | Sag_T1_MPRAGE__no_angle_ | 2014-07-28 00:00:00 |      176 |    176 | pacs_pull |
++-------+------------------------------------------------------------+--------------------------+--------------------------+---------------------+----------+--------+-----------+
+1 row in set (0.00 sec)
+```
+
+If `nb_files` equals `status`, it means that chris expects the data to be there.
+
+#### Fix it
+
+We reset the `status` to 0 to force a new data retrieve on the next pacs_pull.
+```
+mysql> UPDATE data SET status=0 WHERE id = 24968;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+```
 
 ### Warning mysqli Too many connections in
 
